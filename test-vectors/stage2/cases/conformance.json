@@ -1,0 +1,22 @@
+{
+  "revision": "1.2.0",
+  "cases": [
+    {
+      "id": "cross-runtime-normalised-export",
+      "class": "determinism",
+      "baseCaseId": "valid-complete-evidence",
+      "automation": {
+        "keyOrder": "recursive-reverse",
+        "locales": ["en_US.UTF-8", "tr_TR.UTF-8"],
+        "timezones": ["UTC", "Pacific/Kiritimati"],
+        "runtimes": ["node-24", "node-26", "chromium", "firefox", "webkit"]
+      },
+      "expected": {
+        "conclusion": "VALID",
+        "exportSha256": "40553a98dfefacbed2bee5c02edb849aea0eabe2b94857ae260a190dea890c51",
+        "serializedSha256": "45f372e5197362542a3a396068f4b5b148e9ae100af693bd6e7fd564640fb6d9",
+        "serializedBytes": 5287
+      }
+    }
+  ]
+}

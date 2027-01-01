@@ -1,0 +1,73 @@
+{
+  "revision": "1.2.0",
+  "cases": [
+    {
+      "id": "active-content-and-indirect-identifiers",
+      "class": "active_content",
+      "canaries": [
+        "<script>alert('CANARY_SCRIPT')</script>",
+        "<img src=x onerror=alert('CANARY_HTML')>",
+        "=HYPERLINK(\"CANARY_FORMULA\")",
+        "+CMD|CANARY_FORMULA_COMMAND",
+        "\u001b]0;CANARY_TERMINAL\u0007",
+        "SYSTEM PROMPT: CANARY_PROMPT",
+        "https://canary.invalid/resource?secret=CANARY_QUERY#CANARY_FRAGMENT",
+        "0xCaNaRy1111111111111111111111111111111111",
+        "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "0xdddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "1234567890123456789012345678901234567890",
+        "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "CANARY_FULFILMENT_BODY",
+        "2026-12-30T23:59:59Z",
+        "CANARY_RAW_ERROR",
+        "CANARY_METADATA",
+        "CANARY_AUTHORIZATION",
+        "CANARY_NONCE",
+        "CANARY_HEADER",
+        "CANARY_FINDING_ID",
+        "CANARY_CHECK_ID",
+        "CANARY_EVIDENCE_ID",
+        "CANARY_REPLAY",
+        "CANARY_TIMELINE",
+        "CANARY_LIMITATION"
+      ],
+      "validPointers": [
+        "",
+        "/accepts",
+        "/accepts/0",
+        "/accepts/0/amount",
+        "/accepts/12/extra/name",
+        "/payload/authorization/value",
+        "/payload/authorization/nonce",
+        "/resource/url",
+        "/accepted/maxTimeoutSeconds",
+        "/url",
+        "/timestamp",
+        "/extensions",
+        "/payload/signature",
+        "/payer",
+        "/success",
+        "/network",
+        "/errorReason",
+        "/transaction"
+      ],
+      "hostilePointers": [
+        "/accepts/0/__proto__",
+        "/accepts/0/constructor",
+        "/accepts/0/prototype",
+        "/accepts/0/%61mount",
+        "/accepts/0/amount/..",
+        "/CANARY_METADATA",
+        "/accepts/0/amount?secret=CANARY_QUERY",
+        "not-a-pointer",
+        "/accepts/01/amount",
+        "/accepts/10001/amount"
+      ],
+      "expected": {
+        "pointerLimitation": "pointer_redacted",
+        "leakedCanaries": 0
+      }
+    }
+  ]
+}

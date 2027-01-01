@@ -1,0 +1,43 @@
+name: Wrong or confusing result
+description: The tool failed, or its result looks wrong or unclear.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Do not paste a real payment payload, signature, key, customer record or unreviewed export.** Use synthetic values."
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did it happen?
+      options: [Command line, Browser app, Library]
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Node or browser version
+  - type: input
+    id: rules
+    attributes:
+      label: Conclusion and rule identifiers
+      placeholder: INVALID, APO-REL-006
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include a synthetic example if you can. If the x402 specification or a client supports your view, link to it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Data check
+      options:
+        - label: This issue contains no real payment data, key, signature or customer record.
+          required: true

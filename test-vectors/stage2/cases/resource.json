@@ -1,0 +1,56 @@
+{
+  "revision": "1.2.0",
+  "cases": [
+    {
+      "id": "requirement-entry-boundaries",
+      "class": "resource",
+      "baseCaseId": "valid-complete-evidence",
+      "baseFindingCount": 6,
+      "expected": [
+        { "entries": 128, "conclusion": "VALID", "ruleId": null },
+        { "entries": 129, "conclusion": "CANNOT_DETERMINE", "ruleId": "APO-LIM-001" }
+      ]
+    },
+    {
+      "id": "identical-requirement-entries",
+      "class": "resource",
+      "baseCaseId": "valid-complete-evidence",
+      "expected": [
+        { "entries": 2, "conclusion": "VALID", "ruleId": null },
+        { "entries": 128, "conclusion": "VALID", "ruleId": null },
+        { "entries": 129, "conclusion": "CANNOT_DETERMINE", "ruleId": "APO-LIM-001" },
+        { "entries": 1024, "conclusion": "CANNOT_DETERMINE", "ruleId": "APO-LIM-001" }
+      ]
+    },
+    {
+      "id": "validation-finding-boundaries",
+      "class": "resource",
+      "baseCaseId": "valid-complete-evidence",
+      "baseFindingCount": 6,
+      "expected": [
+        { "findings": 1000, "retained": 1000, "conclusion": "VALID", "ruleId": null },
+        { "findings": 1001, "retained": 1000, "conclusion": "CANNOT_DETERMINE", "ruleId": "APO-LIM-002" }
+      ]
+    },
+    {
+      "id": "timeline-boundaries",
+      "class": "resource",
+      "baseCaseId": "valid-complete-evidence",
+      "baseTimelineCount": 5,
+      "expected": [
+        { "sourceEntries": 64, "retained": 64, "ruleId": null },
+        { "sourceEntries": 65, "retained": 64, "ruleId": "APO-LIM-003" }
+      ]
+    },
+    {
+      "id": "export-byte-boundaries",
+      "class": "resource",
+      "baseCaseId": "minimal-canonical",
+      "expected": [
+        { "limit": 1048576, "bytes": 1048576, "throws": false },
+        { "limit": 1048576, "bytes": 1048577, "throws": true }
+      ],
+      "error": "RangeError:export_size_limit_exceeded"
+    }
+  ]
+}

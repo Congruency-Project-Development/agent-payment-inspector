@@ -1,0 +1,30 @@
+{
+  "name": "@congruency-project/agent-payment-inspector-cli",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Agent Payment Inspector: an offline checker for x402 payments",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <27"
+  },
+  "bin": {
+    "agent-payment-inspector": "./dist/main.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/main.d.ts",
+      "import": "./dist/main.js"
+    }
+  },
+  "types": "./dist/main.d.ts",
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@congruency-project/agent-payment-inspector-validator": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.2"
+  }
+}

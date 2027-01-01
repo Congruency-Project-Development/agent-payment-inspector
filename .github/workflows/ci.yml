@@ -1,0 +1,195 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version:
+          - 24
+          - 26
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Set up Node ${{ matrix.node-version }}
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Record runtime
+        run: |
+          node --version
+          npm --version
+
+      - name: Install locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts
+
+      - name: Build
+        run: npm run build
+
+      - name: Unit and contract tests
+        run: node --test packages/core/test/input.test.mjs packages/core/test/json.test.mjs packages/core/test/classify.test.mjs packages/core/test/interaction.test.mjs
+
+      - name: Synthetic vector conformance
+        run: node --test packages/core/test/conformance.test.mjs
+
+      - name: Offline replay and supply-chain checks with network namespace denied
+        run: |
+          set -euo pipefail
+          node_bin="$(command -v node)"
+          sudo -n unshare --net -- /usr/bin/env APO_OFFLINE_NETWORK_DENIED=1 "$node_bin" --test packages/core/test/offline.test.mjs
+
+      - name: Resource boundaries and reference benchmark
+        run: node --test packages/core/test/resource.test.mjs
+
+      - name: Locked dependency graph
+        run: npm ls --all
+
+      - name: Complete suite
+        run: npm test
+
+  benchmark:
+    name: reference-benchmark
+    runs-on: ubuntu-24.04
+    container:
+      image: node:24.21.0-bookworm-slim@sha256:51b1100cc2a83d370c6a60952e3f2989c8a43159d0e38586e090f3b3326efefd
+      options: --cpus 2 --memory 4g --memory-swap 4g
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Prove fixed Linux x64 Node 24 and cgroup limits
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          npm --version
+          uname -a
+          cat /etc/os-release
+          for file in /proc/self/cgroup /sys/fs/cgroup/cpu.max /sys/fs/cgroup/cpu.stat /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.swap.max /proc/meminfo /proc/cpuinfo; do
+            echo "===== $file ====="
+            cat "$file"
+          done
+          node <<'NODE'
+          const { execFileSync } = require("node:child_process");
+          const { readFileSync, writeFileSync } = require("node:fs");
+          const os = require("node:os");
+
+          if (process.platform !== "linux") throw new Error(`platform ${process.platform} is not linux`);
+          if (process.arch !== "x64") throw new Error(`architecture ${process.arch} is not x64`);
+          if (process.versions.node !== "24.21.0") throw new Error(`Node ${process.versions.node} is not 24.21.0`);
+          const read = (file) => readFileSync(file, "utf8").trim();
+          const cpuMaxRaw = read("/sys/fs/cgroup/cpu.max");
+          const memoryMaxRaw = read("/sys/fs/cgroup/memory.max");
+          const memorySwapMaxRaw = read("/sys/fs/cgroup/memory.swap.max");
+          const [quotaText, periodText] = cpuMaxRaw.split(/\s+/);
+          const quota = Number(quotaText);
+          const period = Number(periodText);
+          if (!Number.isFinite(quota) || !Number.isFinite(period) || quota !== period * 2) {
+            throw new Error(`cpu.max ${cpuMaxRaw} is not exactly two CPUs`);
+          }
+          const memoryMax = Number(memoryMaxRaw);
+          if (memoryMax !== 4294967296) throw new Error(`memory.max ${memoryMaxRaw} is not 4 GiB`);
+          const swapMax = Number(memorySwapMaxRaw);
+          if (swapMax !== 0) throw new Error(`memory.swap.max ${memorySwapMaxRaw} does not disable swap`);
+          const environment = {
+            schema: "apo-stage1-benchmark-environment:1.0.0",
+            image: "node:24.21.0-bookworm-slim@sha256:51b1100cc2a83d370c6a60952e3f2989c8a43159d0e38586e090f3b3326efefd",
+            dockerOptions: "--cpus 2 --memory 4g --memory-swap 4g",
+            node: process.version,
+            npm: execFileSync("npm", ["--version"], { encoding: "utf8" }).trim(),
+            platform: process.platform,
+            arch: process.arch,
+            osType: os.type(),
+            osRelease: os.release(),
+            cpuModel: os.cpus()[0]?.model ?? "unavailable",
+            logicalCpuCount: os.cpus().length,
+            availableParallelism: os.availableParallelism(),
+            observedTotalMemoryBytes: os.totalmem(),
+            cgroup: {
+              version: 2,
+              cpuMaxRaw,
+              cpuQuotaUs: quota,
+              cpuPeriodUs: period,
+              fixedCpuCount: quota / period,
+              memoryMaxRaw,
+              memoryLimitBytes: memoryMax,
+              memorySwapMaxRaw,
+              swapLimitBytes: swapMax,
+              swapDisabled: swapMax === 0,
+            },
+          };
+          writeFileSync("benchmark-environment.json", `${JSON.stringify(environment, null, 2)}\n`);
+          console.log("APO_BENCHMARK_ENVIRONMENT_JSON_BEGIN");
+          console.log(JSON.stringify(environment, null, 2));
+          console.log("APO_BENCHMARK_ENVIRONMENT_JSON_END");
+          NODE
+
+      - name: Install locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts
+
+      - name: Build
+        run: npm run build
+
+      - name: Run five-warm-up 30-iteration reference benchmark
+        shell: bash
+        run: |
+          set -o pipefail
+          APO_RESOURCE_REPORT=benchmark-result.json npm run test:resource 2>&1 | tee benchmark-test.log
+
+      - name: Assert and emit benchmark environment and JSON result
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const { readFileSync } = require("node:fs");
+          const report = JSON.parse(readFileSync("benchmark-result.json", "utf8"));
+          const environment = JSON.parse(readFileSync("benchmark-environment.json", "utf8"));
+          if (report.platform !== "linux") throw new Error("benchmark platform is not linux");
+          if (report.arch !== "x64") throw new Error("benchmark architecture is not x64");
+          if (report.node !== "v24.21.0") throw new Error("benchmark Node patch is not v24.21.0");
+          if (report.suppliedBytes !== 2097152) throw new Error("benchmark input is not 2 MiB");
+          if (report.warmups !== 5) throw new Error("benchmark warm-ups are not five");
+          if (report.iterations !== 30) throw new Error("benchmark iterations are not 30");
+          if (!Array.isArray(report.durationsMs) || report.durationsMs.length !== 30) {
+            throw new Error("benchmark must contain all 30 durations");
+          }
+          for (const duration of report.durationsMs) {
+            if (!Number.isFinite(duration) || duration <= 0) throw new Error("invalid benchmark duration");
+          }
+          const sorted = [...report.durationsMs].sort((left, right) => left - right);
+          const percentile = (fraction) => sorted[Math.ceil(sorted.length * fraction) - 1];
+          if (report.medianMs !== percentile(0.5)) throw new Error("median does not match durations");
+          if (report.p95Ms !== percentile(0.95)) throw new Error("p95 does not match durations");
+          if (report.maxMs !== sorted.at(-1)) throw new Error("max does not match durations");
+          if (report.oneSecondGoalMet !== true) throw new Error("median goal flag is not true");
+          if (report.medianMs > 1000) throw new Error(`median ${report.medianMs} ms exceeds 1000 ms`);
+          if (environment.platform !== "linux" || environment.arch !== "x64") {
+            throw new Error("environment platform/architecture mismatch");
+          }
+          if (environment.cgroup.fixedCpuCount !== 2 || environment.cgroup.memoryLimitBytes !== 4294967296 || !environment.cgroup.swapDisabled) {
+            throw new Error("environment cgroup limits do not match 2 CPUs, 4 GiB, and disabled swap");
+          }
+          console.log("APO_BENCHMARK_ENVIRONMENT_JSON_BEGIN");
+          console.log(JSON.stringify(environment, null, 2));
+          console.log("APO_BENCHMARK_ENVIRONMENT_JSON_END");
+          console.log("APO_BENCHMARK_RESULT_JSON_BEGIN");
+          console.log(JSON.stringify(report, null, 2));
+          console.log("APO_BENCHMARK_RESULT_JSON_END");
+          console.log(`BENCHMARK_ASSERTIONS_PASS median=${report.medianMs} p95=${report.p95Ms} max=${report.maxMs}`);
+          NODE

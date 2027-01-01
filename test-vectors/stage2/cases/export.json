@@ -1,0 +1,51 @@
+{
+  "revision": "1.2.0",
+  "cases": [
+    {
+      "id": "minimal-canonical",
+      "class": "export_redaction",
+      "result": {
+        "contractVersion": "contract",
+        "profileId": "profile",
+        "profileRevision": "1",
+        "schemaVersion": "schema",
+        "ruleVersion": "rule",
+        "vectorRevision": "1",
+        "scope": "scope",
+        "conclusion": "CANNOT_DETERMINE",
+        "inputDigests": [],
+        "evaluationTime": { "kind": "missing" },
+        "stage1": { "documents": [] },
+        "checks": [],
+        "findings": [],
+        "missingEvidence": [],
+        "replayIndicators": [],
+        "timeline": [],
+        "limitations": [],
+        "resolvedLimits": {
+          "maxRequirementEntries": 128,
+          "maxValidationFindings": 1000,
+          "maxTimelineEntries": 64,
+          "maxExportBytes": 1048576
+        }
+      },
+      "expected": {
+        "unsealedCanonical": "{\"checks\":[],\"classifications\":[],\"conclusion\":\"CANNOT_DETERMINE\",\"evaluationTime\":{\"kind\":\"missing\"},\"exportSchemaVersion\":\"apo-diagnostic-export:1.0.0\",\"findings\":[],\"inputs\":[],\"limitations\":[],\"missingEvidence\":[],\"profileId\":\"profile\",\"profileRevision\":\"1\",\"redactionPolicyVersion\":\"apo-redaction-allowlist:1.0.0\",\"replayIndicators\":[],\"ruleVersion\":\"rule\",\"schemaVersion\":\"schema\",\"scope\":\"scope\",\"timeline\":[],\"validatorContractVersion\":\"contract\",\"vectorRevision\":\"1\"}",
+        "exportSha256": "780c34b9799ed4d4fce0ad4156a70c42ea1742da04419298bc439d5899b389d4",
+        "serialized": "{\"checks\":[],\"classifications\":[],\"conclusion\":\"CANNOT_DETERMINE\",\"evaluationTime\":{\"kind\":\"missing\"},\"exportSchemaVersion\":\"apo-diagnostic-export:1.0.0\",\"exportSha256\":\"780c34b9799ed4d4fce0ad4156a70c42ea1742da04419298bc439d5899b389d4\",\"findings\":[],\"inputs\":[],\"limitations\":[],\"missingEvidence\":[],\"profileId\":\"profile\",\"profileRevision\":\"1\",\"redactionPolicyVersion\":\"apo-redaction-allowlist:1.0.0\",\"replayIndicators\":[],\"ruleVersion\":\"rule\",\"schemaVersion\":\"schema\",\"scope\":\"scope\",\"timeline\":[],\"validatorContractVersion\":\"contract\",\"vectorRevision\":\"1\"}\n"
+      }
+    },
+    {
+      "id": "valid-complete-redaction",
+      "class": "export_redaction",
+      "baseCaseId": "valid-complete-evidence",
+      "expected": {
+        "conclusion": "VALID",
+        "classificationCount": 3,
+        "inputCount": 3,
+        "timelineCount": 5,
+        "findingCount": 6
+      }
+    }
+  ]
+}

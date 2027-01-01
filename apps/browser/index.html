@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-__IMPORT_MAP_CSP_HASH__'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Agent Payment Inspector: an offline checker for x402 payments</title>
+  <meta name="description" content="Agent Payment Inspector: an offline checker for x402 payments">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">{"imports":{"@congruency-project/agent-payment-inspector-core":"./assets/core/index.js","@congruency-project/agent-payment-inspector-validator":"./assets/validator/index.js","lossless-json":"./assets/lossless-json/index.js","@noble/curves/":"./assets/noble-curves/","@noble/hashes/":"./assets/noble-hashes/"}}</script>
+  <script type="module" src="./assets/browser/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#page-heading">Skip to main content</a>
+  <header>
+    <p class="eyebrow">Agent Payment Inspector · Version 0.1.0</p>
+    <h1 id="page-heading" tabindex="-1">Local payment-evidence inspector</h1>
+    <p>Validate a supplied interaction entirely in this browser tab. Imported documents remain in memory only; nothing is sent to a server or saved in browser storage. Resetting or closing the tab clears the application state.</p>
+  </header>
+  <main>
+    <section aria-labelledby="scope-heading">
+      <h2 id="scope-heading">Scope and proof limits</h2>
+      <p>The supported profile is x402 v2 HTTP <code>exact</code> on a CAIP-2 EVM network using EIP-3009 <code>authorization</code>. Supply JSON for the fixed source labels below and an explicit RFC 3339 evaluation time with seconds and an offset.</p>
+      <ul>
+        <li><strong>VALID</strong> means every requirement in the declared evidence-consistency scope passed.</li>
+        <li><strong>INVALID</strong> means supplied evidence is malformed or inconsistent.</li>
+        <li><strong>CANNOT DETERMINE</strong> means required evidence is missing, unsupported, ambiguous or truncated.</li>
+      </ul>
+      <p><code>VALID</code> includes an offline check that the payer's signature matches. No conclusion proves that the token contract would accept the payment, or proves balance, chain confirmation, payment, settlement, identity, ownership, fulfilment, historical non-replay, legal compliance or real-world intent. Verify, settlement and fulfilment responses are optional evidence; their absence does not by itself make a result invalid.</p>
+    </section>
+
+    <form id="validation-form" novalidate>
+      <section aria-labelledby="inputs-heading">
+        <h2 id="inputs-heading">Evidence inputs</h2>
+        <p id="input-instructions">Paste UTF-8 JSON or choose a local JSON file for any source. Required for VALID: resource request, payment requirements, payment authorisation and evaluation time. Empty optional responses are omitted. File contents are read locally into memory.</p>
+        <div id="error-summary" class="error-summary" role="group" aria-labelledby="error-heading" tabindex="-1" hidden>
+          <h3 id="error-heading">Validation needs attention</h3>
+          <p id="error-message"></p>
+        </div>
+        <fieldset>
+          <legend>resource_request</legend>
+          <p>Local resource request with an absolute HTTP(S) URL; optional method and RFC 3339 timestamp.</p>
+          <label for="resource_request">resource_request paste</label>
+          <textarea id="resource_request" rows="5" spellcheck="false" required aria-describedby="input-instructions"></textarea>
+          <label for="resource_request-file">resource_request file</label>
+          <input id="resource_request-file" type="file" accept="application/json,.json">
+        </fieldset>
+        <fieldset>
+          <legend>payment_requirements</legend>
+          <p>x402 v2 PaymentRequired or standalone supported payment requirements.</p>
+          <label for="payment_requirements">payment_requirements paste</label>
+          <textarea id="payment_requirements" rows="7" spellcheck="false" required aria-describedby="input-instructions"></textarea>
+          <label for="payment_requirements-file">payment_requirements file</label>
+          <input id="payment_requirements-file" type="file" accept="application/json,.json">
+        </fieldset>
+        <fieldset>
+          <legend>payment_authorisation</legend>
+          <p>x402 v2 PaymentPayload containing the EIP-3009 signature and authorization.</p>
+          <label for="payment_authorisation">payment_authorisation paste</label>
+          <textarea id="payment_authorisation" rows="8" spellcheck="false" required aria-describedby="input-instructions"></textarea>
+          <label for="payment_authorisation-file">payment_authorisation file</label>
+          <input id="payment_authorisation-file" type="file" accept="application/json,.json">
+        </fieldset>
+        <fieldset>
+          <legend>facilitator_response (optional)</legend>
+          <p>Verify response. A declared true value is only a supplied claim, not proof of verification.</p>
+          <label for="facilitator_response">facilitator_response paste</label>
+          <textarea id="facilitator_response" rows="4" spellcheck="false"></textarea>
+          <label for="facilitator_response-file">facilitator_response file</label>
+          <input id="facilitator_response-file" type="file" accept="application/json,.json">
+        </fieldset>
+        <fieldset>
+          <legend>settlement_response (optional)</legend>
+          <p>Settlement response. A declared success value is not proof of payment or settlement.</p>
+          <label for="settlement_response">settlement_response paste</label>
+          <textarea id="settlement_response" rows="4" spellcheck="false"></textarea>
+          <label for="settlement_response-file">settlement_response file</label>
+          <input id="settlement_response-file" type="file" accept="application/json,.json">
+        </fieldset>
+        <fieldset>
+          <legend>fulfilment_response (optional)</legend>
+          <p>Opaque local fulfilment evidence. Its content is not used to infer fulfilment.</p>
+          <label for="fulfilment_response">fulfilment_response paste</label>
+          <textarea id="fulfilment_response" rows="4" spellcheck="false"></textarea>
+          <label for="fulfilment_response-file">fulfilment_response file</label>
+          <input id="fulfilment_response-file" type="file" accept="application/json,.json">
+        </fieldset>
+        <div class="control-group">
+          <label for="evaluation-time">Evaluation time (RFC 3339, seconds with Z or numeric offset)</label>
+          <input id="evaluation-time" type="text" inputmode="text" autocomplete="off" placeholder="1970-01-01T00:00:59Z" required aria-describedby="evaluation-hint">
+          <p id="evaluation-hint" class="hint">No current clock or local timezone is used. Fractional and leap seconds are outside the supported schema.</p>
+        </div>
+        <div class="actions">
+          <button id="validate" type="submit">Validate evidence locally</button>
+          <button id="reset" type="button">Reset and clear memory</button>
+        </div>
+      </section>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+
+    <section id="results" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading" tabindex="-1">Validation results</h2>
+      <p class="conclusion">Conclusion: <strong id="conclusion"></strong></p>
+      <p id="server-resource-notice" hidden>The server's resource was not supplied, so it was not checked.</p>
+      <ul id="result-notices" aria-label="About this conclusion" hidden></ul>
+      <p>This conclusion covers evidence consistency only and does not prove payment, settlement or fulfilment.</p>
+      <section aria-labelledby="checks-heading">
+        <h3 id="checks-heading">Validation checks</h3>
+        <ul id="checks"></ul>
+      </section>
+      <section aria-labelledby="schema-heading">
+        <h3 id="schema-heading">Schema findings</h3>
+        <ul id="schema-findings"></ul>
+      </section>
+      <section aria-labelledby="relationships-heading">
+        <h3 id="relationships-heading">Relationship findings</h3>
+        <ul id="relationship-findings"></ul>
+      </section>
+      <section aria-labelledby="missing-heading">
+        <h3 id="missing-heading">Missing evidence</h3>
+        <ul id="missing-evidence"></ul>
+      </section>
+      <section aria-labelledby="replay-heading">
+        <h3 id="replay-heading">Scoped replay indicators</h3>
+        <p>Duplicates, when present, cover only this supplied interaction. Historical replay is never evaluated.</p>
+        <ul id="replay-indicators"></ul>
+      </section>
+      <section aria-labelledby="timeline-heading">
+        <h3 id="timeline-heading">Local evidence timeline</h3>
+        <ol id="timeline"></ol>
+      </section>
+      <section aria-labelledby="limitations-heading">
+        <h3 id="limitations-heading">Limitations</h3>
+        <ul id="limitations"></ul>
+      </section>
+      <section id="export-section" aria-labelledby="export-heading">
+        <h2 id="export-heading" tabindex="-1">Redacted diagnostic export</h2>
+        <p>The preview is the exact shared allowlisted export string. It excludes raw payloads and sensitive values, but input and export digests remain identifying correlators; this is not anonymous data or a receipt.</p>
+        <label for="export-preview">Exact export preview</label>
+        <textarea id="export-preview" rows="12" readonly spellcheck="false"></textarea>
+        <div class="confirmation">
+          <input id="confirm-export" type="checkbox">
+          <label for="confirm-export">I reviewed the redacted preview and confirm a local JSON download.</label>
+        </div>
+        <button id="download-export" type="button" disabled>Download confirmed JSON export</button>
+      </section>
+    </section>
+  </main>
+  <footer>
+    <p>Local static adapter. No network validation, persistent raw storage, telemetry or payment execution. Signatures are checked in this tab only.</p>
+  </footer>
+</body>
+</html>

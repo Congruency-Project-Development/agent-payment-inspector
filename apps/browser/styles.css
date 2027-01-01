@@ -1,0 +1,280 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+  color: #1f2933;
+  background: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  min-inline-size: 0;
+}
+
+body {
+  margin: 0;
+}
+
+header,
+main,
+footer {
+  inline-size: min(100%, 72rem);
+  margin-inline: auto;
+  padding: 1.25rem;
+}
+
+header {
+  background: #f2f6fb;
+  border-block-end: 0.25rem solid #164e9c;
+}
+
+footer {
+  border-block-start: 1px solid #59636e;
+}
+
+section,
+fieldset,
+.control-group {
+  margin-block: 1.5rem;
+}
+
+fieldset {
+  border: 1px solid #59636e;
+  border-radius: 0.35rem;
+  padding: min(1rem, 5vw);
+}
+
+legend,
+.eyebrow {
+  font-weight: 700;
+}
+
+legend,
+button,
+input[type="file"]::file-selector-button {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+input[type="file"]::file-selector-button {
+  padding-inline: min(0.375rem, 2.5vw);
+  white-space: normal;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+h1:focus,
+h2:focus,
+.error-summary:focus {
+  outline: 0.2rem solid #005fcc;
+  outline-offset: 0.2rem;
+}
+
+label {
+  display: block;
+  font-weight: 650;
+  margin-block-start: 0.85rem;
+  margin-block-end: 0.3rem;
+  overflow-wrap: anywhere;
+}
+
+textarea,
+input,
+button {
+  font: inherit;
+  font-size: max(1rem, 1em);
+}
+
+textarea,
+input[type="text"],
+input[type="file"] {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  border: 2px solid #59636e;
+  border-radius: 0.25rem;
+  background: #ffffff;
+  color: #1f2933;
+  padding: 0.65rem;
+}
+
+textarea {
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+
+input[type="file"] {
+  min-block-size: 2.75rem;
+  padding: min(0.65rem, 3.25vw);
+}
+
+input[type="checkbox"] {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  min-inline-size: 1.5rem;
+  min-block-size: 1.5rem;
+  flex: 0 0 auto;
+}
+
+button,
+a[href] {
+  min-inline-size: 1.5rem;
+  min-block-size: 1.5rem;
+}
+
+button {
+  border: 2px solid #164e9c;
+  border-radius: 0.3rem;
+  background: #164e9c;
+  color: #ffffff;
+  padding: 0.7rem min(1rem, 5vw);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button#reset {
+  background: #ffffff;
+  color: #164e9c;
+}
+
+button:disabled {
+  border-color: #59636e;
+  background: #e5e9ed;
+  color: #3e4c59;
+  cursor: not-allowed;
+}
+
+:where(a, button, input, textarea, [tabindex="-1"]):focus-visible {
+  outline: 0.2rem solid #005fcc;
+  outline-offset: 0.2rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-block: 1rem;
+}
+
+.confirmation label {
+  margin: 0;
+}
+
+.error-summary {
+  border: 0.2rem solid #9b1c31;
+  background: #fff1f3;
+  color: #721425;
+  padding: 1rem;
+}
+
+.status:not(:empty) {
+  border-inline-start: 0.3rem solid #164e9c;
+  padding: 0.75rem;
+  background: #f2f6fb;
+}
+
+.conclusion {
+  font-size: 1.25rem;
+  border: 2px solid #3e4c59;
+  padding: 0.75rem;
+}
+
+#conclusion {
+  text-transform: uppercase;
+}
+
+li,
+p,
+code,
+textarea {
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  color: #3e4c59;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: 1rem;
+  padding: 0.75rem;
+  background: #ffffff;
+  color: #164e9c;
+  z-index: 1;
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+}
+
+@media (max-width: 40em) {
+  header,
+  main,
+  footer {
+    padding: min(0.75rem, 3.75vw);
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .actions button {
+    inline-size: 100%;
+  }
+}
+
+/* A small window at 200% zoom or more: the list indent would leave too little room for a word. */
+@media (max-width: 14em) {
+  ul {
+    list-style-position: inside;
+    padding-inline-start: 0;
+  }
+}
+
+@media (pointer: coarse) {
+  button,
+  input,
+  a[href] {
+    min-block-size: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(a, button, input, textarea, [tabindex="-1"]):focus-visible {
+    outline: 0.2rem solid Highlight;
+  }
+
+  button,
+  textarea,
+  input,
+  fieldset,
+  .conclusion {
+    border-color: ButtonText;
+  }
+}

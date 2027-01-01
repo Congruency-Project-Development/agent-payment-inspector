@@ -1,0 +1,285 @@
+name: stage2
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    name: node-${{ matrix.node-version }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version:
+          - 24
+          - 26
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node ${{ matrix.node-version }}
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      - name: Install canonical npm packaging toolchain
+        run: npm install --global npm@11.19.0
+      - name: Record runtime
+        run: |
+          node --version
+          npm --version
+          test "$(npm --version)" = "11.19.0"
+      - name: Install locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts
+      - name: Build
+        run: npm run build
+      - name: Complete Stage 1 and Stage 2 suites
+        run: npm test
+      - name: Stage 2 CLI adapter
+        run: npm run test:cli
+      - name: Stage 1 synthetic vectors
+        run: npm run test:vectors
+      - name: Unified Stage 2 conformance and digest coverage
+        run: npm run test:conformance
+      - name: Stage 1 resource boundaries
+        run: npm run test:resource
+      - name: Locked dependency graph
+        run: npm ls --all
+      - name: Offline replay with network namespace denied
+        shell: bash
+        run: |
+          set -euo pipefail
+          node_bin="$(command -v node)"
+          sudo -n unshare --net -- /usr/bin/env APO_OFFLINE_NETWORK_DENIED=1 "$node_bin" --test packages/core/test/offline.test.mjs apps/cli/test/offline.test.mjs
+      - name: Generate and parse CycloneDX release input
+        if: matrix.node-version == 24
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm sbom --sbom-format cyclonedx > stage2-sbom.cdx.json
+          node <<'NODE'
+          const { readFileSync } = require("node:fs");
+          const sbom = JSON.parse(readFileSync("stage2-sbom.cdx.json", "utf8"));
+          if (sbom.bomFormat !== "CycloneDX") throw new Error("unexpected_sbom_format");
+          if (sbom.metadata?.component?.version !== "0.1.0") throw new Error("unexpected_private_root_version");
+          const expectedComponents = ["cli", "core", "validator", "lossless-json", "@noble/curves", "@noble/hashes", "typescript", "@types/node", "undici-types"];
+          const componentNames = new Set((sbom.components ?? []).map((component) => component.name));
+          for (const name of expectedComponents) {
+            if (!componentNames.has(name)) throw new Error(`missing_sbom_component:${name}`);
+          }
+          console.log(`STAGE2_SBOM_JSON_ASSERTIONS_PASS format=${sbom.bomFormat} rootVersion=${sbom.metadata.component.version} components=${expectedComponents.length}`);
+          NODE
+      - name: Retain Node 24 CycloneDX and conformance evidence
+        if: matrix.node-version == 24
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage2-node-24-evidence
+          path: |
+            stage2-sbom.cdx.json
+            test-vectors/stage2/manifest.json
+            test-vectors/stage2/provenance.md
+          if-no-files-found: error
+
+  client-vectors:
+    name: client-vectors
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node 24
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - name: Install the pinned official client without lifecycle scripts
+        run: npm --prefix tools/client-vectors ci --ignore-scripts
+      - name: Regenerate official client vectors and compare
+        run: npm --prefix tools/client-vectors run check
+
+  browser:
+    name: browser-${{ matrix.browser }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        browser:
+          - chromium
+          - firefox
+          - webkit
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node 24
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install canonical npm packaging toolchain
+        run: npm install --global npm@11.19.0
+      - name: Install locked root and browser tools without lifecycle scripts
+        run: |
+          npm ci --ignore-scripts
+          npm --prefix apps/browser ci --ignore-scripts
+      - name: Build static browser assets
+        run: npm run build:browser
+      - name: Install pinned ${{ matrix.browser }} test binary
+        run: npm --prefix apps/browser exec -- playwright install --with-deps ${{ matrix.browser }}
+      - name: Record pinned tool and actual browser provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd apps/browser
+          BROWSER_NAME="${{ matrix.browser }}" node --input-type=module <<'NODE'
+          import { writeFileSync, readFileSync } from "node:fs";
+          import { chromium, firefox, webkit } from "@playwright/test";
+          const name = process.env.BROWSER_NAME;
+          const type = { chromium, firefox, webkit }[name];
+          const browser = await type.launch({ headless: true });
+          const provenance = {
+            schema: "apo-stage2-browser-provenance:1.0.0",
+            browser: name,
+            actualVersion: browser.version(),
+            playwright: JSON.parse(readFileSync("node_modules/playwright/package.json", "utf8")).version,
+            axeCore: JSON.parse(readFileSync("node_modules/axe-core/package.json", "utf8")).version,
+            registry: JSON.parse(readFileSync("node_modules/playwright-core/browsers.json", "utf8")).browsers,
+          };
+          await browser.close();
+          writeFileSync("../../browser-provenance.json", `${JSON.stringify(provenance, null, 2)}\n`);
+          console.log(`BROWSER_PROVENANCE ${name} ${provenance.actualVersion} playwright=${provenance.playwright} axe=${provenance.axeCore}`);
+          NODE
+      - name: Assert ${{ matrix.browser }} provenance artifact input
+        run: test -f browser-provenance.json
+      - name: Run ${{ matrix.browser }} privacy injection accessibility and offline matrix
+        shell: bash
+        run: |
+          set -o pipefail
+          APO_BROWSER=${{ matrix.browser }} npm run test:browser 2>&1 | tee browser-test.log
+      - name: Retain ${{ matrix.browser }} evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage2-browser-${{ matrix.browser }}
+          path: |
+            browser-test.log
+            browser-provenance.json
+            apps/browser/dist/asset-manifest.json
+          if-no-files-found: error
+
+  benchmark:
+    name: stage2-fixed-container-benchmark
+    runs-on: ubuntu-24.04
+    container:
+      image: node:24.21.0-bookworm-slim@sha256:51b1100cc2a83d370c6a60952e3f2989c8a43159d0e38586e090f3b3326efefd
+      options: --cpus 2 --memory 4g --memory-swap 4g
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Prove pinned runtime and cgroup v2 boundaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          npm --version
+          uname -a
+          cat /etc/os-release
+          for file in /proc/self/cgroup /sys/fs/cgroup/cpu.max /sys/fs/cgroup/cpu.stat /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.swap.max; do
+            echo "===== $file ====="
+            cat "$file"
+          done
+          node <<'NODE'
+          const { execFileSync } = require("node:child_process");
+          const { readFileSync, writeFileSync } = require("node:fs");
+          const os = require("node:os");
+          if (process.platform !== "linux" || process.arch !== "x64") throw new Error("unexpected_platform");
+          if (process.versions.node !== "24.21.0") throw new Error("unexpected_node");
+          const read = (file) => readFileSync(file, "utf8").trim();
+          const cpuMaxRaw = read("/sys/fs/cgroup/cpu.max");
+          const memoryMaxRaw = read("/sys/fs/cgroup/memory.max");
+          const memorySwapMaxRaw = read("/sys/fs/cgroup/memory.swap.max");
+          const [quotaText, periodText] = cpuMaxRaw.split(/\s+/);
+          const quota = Number(quotaText);
+          const period = Number(periodText);
+          if (!Number.isFinite(quota) || !Number.isFinite(period) || quota !== period * 2) throw new Error("cpu_quota_not_two");
+          if (Number(memoryMaxRaw) !== 4294967296) throw new Error("memory_not_four_gib");
+          if (Number(memorySwapMaxRaw) !== 0) throw new Error("swap_not_disabled");
+          const environment = {
+            schema: "apo-stage2-benchmark-environment:1.0.0",
+            image: "node:24.21.0-bookworm-slim@sha256:51b1100cc2a83d370c6a60952e3f2989c8a43159d0e38586e090f3b3326efefd",
+            options: "--cpus 2 --memory 4g --memory-swap 4g",
+            node: process.version,
+            npm: execFileSync("npm", ["--version"], { encoding: "utf8" }).trim(),
+            platform: process.platform,
+            arch: process.arch,
+            osRelease: os.release(),
+            cpuModel: os.cpus()[0]?.model ?? "unavailable",
+            availableParallelism: os.availableParallelism(),
+            cgroup: {
+              version: 2,
+              cpuMaxRaw,
+              cpuQuotaUs: quota,
+              cpuPeriodUs: period,
+              fixedCpuCount: quota / period,
+              memoryMaxRaw,
+              memoryLimitBytes: Number(memoryMaxRaw),
+              memorySwapMaxRaw,
+              swapLimitBytes: Number(memorySwapMaxRaw),
+              swapDisabled: true,
+            },
+          };
+          writeFileSync("stage2-benchmark-environment.json", `${JSON.stringify(environment, null, 2)}\n`);
+          console.log("APO_STAGE2_BENCHMARK_ENVIRONMENT_JSON_BEGIN");
+          console.log(JSON.stringify(environment, null, 2));
+          console.log("APO_STAGE2_BENCHMARK_ENVIRONMENT_JSON_END");
+          NODE
+      - name: Install locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts
+      - name: Build
+        run: npm run build
+      - name: Run full Stage 2 pipeline five warm-ups and 30 iterations
+        shell: bash
+        run: |
+          set -o pipefail
+          APO_STAGE2_FIXED_CONTAINER=1 APO_STAGE2_BENCHMARK_REPORT=stage2-benchmark-result.json npm run test:benchmark 2>&1 | tee stage2-benchmark-test.log
+      - name: Assert and emit fixed-container result
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const { readFileSync } = require("node:fs");
+          const environment = JSON.parse(readFileSync("stage2-benchmark-environment.json", "utf8"));
+          const result = JSON.parse(readFileSync("stage2-benchmark-result.json", "utf8"));
+          if (environment.cgroup.fixedCpuCount !== 2) throw new Error("cpu_environment_mismatch");
+          if (environment.cgroup.memoryLimitBytes !== 4294967296 || !environment.cgroup.swapDisabled) throw new Error("memory_environment_mismatch");
+          if (result.node !== "v24.21.0" || result.platform !== "linux" || result.arch !== "x64") throw new Error("result_environment_mismatch");
+          if (result.pipeline.join("->") !== "inspect->validate->redacted-export") throw new Error("pipeline_mismatch");
+          if (result.suppliedBytes !== 2097152 || result.warmups !== 5 || result.iterations !== 30) throw new Error("benchmark_shape_mismatch");
+          if (!Array.isArray(result.durationsMs) || result.durationsMs.length !== 30 || result.durationsMs.some((value) => !Number.isFinite(value) || value <= 0)) throw new Error("durations_mismatch");
+          if (result.fixedContainerReference !== true || result.oneSecondGoalMet !== true || result.medianMs > 1000) throw new Error("benchmark_goal_failed");
+          const sorted = [...result.durationsMs].sort((left, right) => left - right);
+          const percentile = (fraction) => sorted[Math.ceil(sorted.length * fraction) - 1];
+          if (result.medianMs !== percentile(0.5) || result.p95Ms !== percentile(0.95) || result.maxMs !== sorted.at(-1)) throw new Error("statistics_mismatch");
+          console.log("APO_STAGE2_BENCHMARK_ENVIRONMENT_JSON_BEGIN");
+          console.log(JSON.stringify(environment, null, 2));
+          console.log("APO_STAGE2_BENCHMARK_ENVIRONMENT_JSON_END");
+          console.log("APO_STAGE2_BENCHMARK_RESULT_JSON_BEGIN");
+          console.log(JSON.stringify(result, null, 2));
+          console.log("APO_STAGE2_BENCHMARK_RESULT_JSON_END");
+          console.log(`STAGE2_BENCHMARK_ASSERTIONS_PASS median=${result.medianMs} p95=${result.p95Ms} max=${result.maxMs}`);
+          NODE
+      - name: Retain benchmark and cgroup evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage2-fixed-container-benchmark
+          path: |
+            stage2-benchmark-environment.json
+            stage2-benchmark-result.json
+            stage2-benchmark-test.log
+          if-no-files-found: error

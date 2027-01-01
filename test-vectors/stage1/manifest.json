@@ -1,0 +1,2975 @@
+{
+  "vectorRevision": "1.0.0",
+  "profileId": "apo.x402.v2.http.exact.evm.eip3009",
+  "profileRevision": "1.0.0",
+  "ruleVersion": "apo-stage1-rules:1.0.0",
+  "casesFile": "cases.json",
+  "casesFileSha256": "f25fbeca7bd535da8a56b586b0784c2f848c0626fd575cb22e5bf258070b762e",
+  "provenanceFile": "provenance.md",
+  "provenanceFileSha256": "19a34b8eb9517581cb90f0cba3a661830ce053df8b851917c6e32fa6f34b5999",
+  "licence": "Apache-2.0",
+  "notice": "NOTICE",
+  "upstreamSources": [
+    {
+      "id": "X2-CORE",
+      "path": "specs/x402-specification-v2.md",
+      "commit": "d77854d96fd2c1f002de7d2a7b9cd6d90360ed53",
+      "blob": "36c87af42c2a9625dfe07c966eb3ebd533ad2c32",
+      "url": "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md"
+    },
+    {
+      "id": "X2-HTTP",
+      "path": "specs/transports-v2/http.md",
+      "commit": "d77854d96fd2c1f002de7d2a7b9cd6d90360ed53",
+      "blob": "3a0a02fafa6cc7036387561e6657409328d8c519",
+      "url": "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md"
+    },
+    {
+      "id": "X2-EXACT",
+      "path": "specs/schemes/exact/scheme_exact.md",
+      "commit": "d77854d96fd2c1f002de7d2a7b9cd6d90360ed53",
+      "blob": "c284c4a266a3096eec9be5a37949f648cf45c634",
+      "url": "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md"
+    },
+    {
+      "id": "X2-EVM",
+      "path": "specs/schemes/exact/scheme_exact_evm.md",
+      "commit": "d77854d96fd2c1f002de7d2a7b9cd6d90360ed53",
+      "blob": "2fc002f2234498d80344e79a9ab266d878c0be49",
+      "url": "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md"
+    },
+    {
+      "id": "X1-CORE",
+      "path": "specs/x402-specification-v1.md",
+      "commit": "d77854d96fd2c1f002de7d2a7b9cd6d90360ed53",
+      "blob": "0940e3abf16ec235989eace54707348e3a615d0a",
+      "url": "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md"
+    },
+    {
+      "id": "X1-HTTP",
+      "path": "specs/transports-v1/http.md",
+      "commit": "d77854d96fd2c1f002de7d2a7b9cd6d90360ed53",
+      "blob": null,
+      "url": "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+    }
+  ],
+  "cases": [
+    {
+      "id": "supported-payment-required-raw",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic supported_v2 fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "6ee9e797433d395a9eb83ab6f56de13fbc460a38886ab4dbb6a946b1768be31a",
+      "expectedOutputSha256": "ef1bfb23b2fb4bbe6e3d28bb1745951631c1e03b05b26a0c383b50f8de7876e9",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "supported-payment-required-base64",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic supported_v2 fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "6f3dfba42c09468051e05f127d65d91e3d2d6e885b3c5644bfe8ceab6b1038d1",
+      "expectedOutputSha256": "ef1bfb23b2fb4bbe6e3d28bb1745951631c1e03b05b26a0c383b50f8de7876e9",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "supported-payment-required-raw-header",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic supported_v2 fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "d2ba4719072c473306197e7329f41f26981125c2d627a9e5f1c713f11cfecbcb",
+      "expectedOutputSha256": "ef1bfb23b2fb4bbe6e3d28bb1745951631c1e03b05b26a0c383b50f8de7876e9",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "supported-nested-requirements",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic supported_v2 fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "6f34624e7677a2319fd6a1fb021b8077dc60878decd96f0ef5eabbb649ba8073",
+      "expectedOutputSha256": "2a7a109912c6e86363a35152a25089512b6cb5c3879f946aae58b1627b3fa623",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "supported-standalone-requirements",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic supported_v2 fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "d4e49c4f1ac8c2ca680a8d03296867dc4e40ad77ea0ba3c96c88b6c8d87ec1d2",
+      "expectedOutputSha256": "43d0e5ddf3759446f2dd171e7640c90c16cf44c35f82d4f21305f00d3abca5b5",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "supported-payment-payload",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic supported_v2 fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "f9b2d7a26d33908ee655805e780409bb3aaf2c21da8f4af8a1f1be9cef99354c",
+      "expectedOutputSha256": "f83ad187a6aab49aa7c0015add30ac74fc0207476b8a0463362e6b5fb3ec6c02",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "supported-payment-payload-resource",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic supported_v2 fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "9154a243cd36c41ef0f55ef26a24d95425c6c85057f94947c5d631025edaa2d0",
+      "expectedOutputSha256": "d9e4445e4244bebcbbdc0c6091432d0271385de6df40108653b285d902a45852",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "supported-payment-payload-base64",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic supported_v2 fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "a4e1d1c454ea1ced083f97d20f43ae477fa1e880749596d17a8611fb70b931c6",
+      "expectedOutputSha256": "f83ad187a6aab49aa7c0015add30ac74fc0207476b8a0463362e6b5fb3ec6c02",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "supported-verify-valid",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic supported_v2 fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "38092de7fbe986d1fd5e152640f5380db8b1e604d4b3652ac25bab8114fe63b0",
+      "expectedOutputSha256": "6f5ffc1ca3e6e5e792c4f4879f463df189311da44e8e1cc715f7a3d9fc8a96d6",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "supported-verify-invalid",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic supported_v2 fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "26bd9cf9e6997e10ac81feac7c6b61b65036ff3cc871e446ac4552e9917f5923",
+      "expectedOutputSha256": "2b5553c9403dc8b3441ba1e8f3a82cec0a1d0ffbcb34509df1bb67aebb400c66",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "supported-settlement-success",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic supported_v2 fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "8f0b312e531a01547e5166e7f7abf6401d5e4ddd98c98e72c0f28d8f9f3387f4",
+      "expectedOutputSha256": "30d000f83770cbe0c19a6657b39d74690a93c0c2c10e21d88c91a3cce0afa937",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "supported-settlement-failure-base64",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic supported_v2 fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "8a2d217ee304ac5775c1da3be9afc6e4589f01d161fa00f29b8e3b7ad9163180",
+      "expectedOutputSha256": "b3974521b489655c2cbc7b0f07cf88e2ad95abda103060c0481cb85fc62e1de6",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "supported-settlement-pending-shaped",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic supported_v2 fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "574c3204d74da3ed9d8ceb494d5a88ed32044a6409c4bacbd57b7a3239b2f06d",
+      "expectedOutputSha256": "3a220baa5db04c6b8590cc49f0c46919eb04a4173ff9d795b73cbe2722b2443e",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "supported-local-request",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic supported_v2 fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "7d87cc2aa181e69f8fd56e2bbd04718cb56e9d6c702f5c043e0f504daad81460",
+      "expectedOutputSha256": "9ec4b36faf80332f429368c829e0617296b2fad12af908b8e478b882dbdf809f",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "supported-local-fulfilment",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic supported_v2 fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "82870c1cfc6c157178f77a1dede3bf53a273a166df966aeafb6a4fd031955549",
+      "expectedOutputSha256": "1fd54ce3b0fed8ec44a566f1cf3b9e89d029b206676ea7e98c357bcb9fcaec3d",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "legacy-v1-402",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic legacy fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "58a5e50be089f0985a378c652f9f262ae2eefcbf6465676f735480fb1f78d616",
+      "expectedOutputSha256": "1767268065075cfa36f922ac8f33622c208b5ccd36646e04bc4d82f1ff01820d",
+      "coveredRuleIds": [
+        "APO-CLS-003",
+        "APO-CLS-012"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "legacy-v1-requirements",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic legacy fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "455e8f6dc3c94a3e77c33bd8a342b6980c85c4698c50a26727e893425b783612",
+      "expectedOutputSha256": "2685ded78e93f2861347eb9579d3f82c18b4a1497762b861e887cee2f30a42f7",
+      "coveredRuleIds": [
+        "APO-CLS-003"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "legacy-v1-payload",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic legacy fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "d166e4f2446d1921792d97bf1eb215503fc85421c2263944e2f7776888aa0b57",
+      "expectedOutputSha256": "474406971cd9dd2a70b0c64e4ed83eabb99251c0e88d1c653a480654e8c14c61",
+      "coveredRuleIds": [
+        "APO-CLS-003"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "legacy-x-payment-header",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic legacy fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "08efe68267e99ec692f006d606faa70870e92310e69963844685b463fbdba2a8",
+      "expectedOutputSha256": "474406971cd9dd2a70b0c64e4ed83eabb99251c0e88d1c653a480654e8c14c61",
+      "coveredRuleIds": [
+        "APO-CLS-003"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "legacy-x-payment-response-settlement",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic legacy fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "931bc0fb8e3826221e562ecaba89e3c1b26648d15e7cd4b9dfffa04c0f682996",
+      "expectedOutputSha256": "23e3e1e0ab695d11902a819f5d83642fe105ce6c26deef9bde986d3641204a5f",
+      "coveredRuleIds": [
+        "APO-CLS-003"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "legacy-v1-settlement",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic legacy fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "d60376cbfb9da3257b4ec48cd6a75b15d99492ebf0de8822e78bd6f0f648985f",
+      "expectedOutputSha256": "83b0478d6a772a46058c3862f0876bbd89011cbb6bad9650c7e8e7d88b448001",
+      "coveredRuleIds": [
+        "APO-CLS-003"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "unknown-numeric-version",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic unknown_ambiguous fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "f14a5ddc8775009d4caa28fd6b4bba2b6f22b9a1500b882176962db390cf8fa7",
+      "expectedOutputSha256": "cc0bab34fbcaee9724f8605a5681c46616e94f4eeca4ab4a45160c028207767b",
+      "coveredRuleIds": [
+        "APO-CLS-003"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "unknown-string-version",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic unknown_ambiguous fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "aedc91dc72164d93d8b5513a492da95d74375e8f85fdba75817f012f4acdc912",
+      "expectedOutputSha256": "8079a64d0411775c86139f700f6b3de918ee3a8bc3d03ea162a3831d8ef75f42",
+      "coveredRuleIds": [
+        "APO-CLS-001"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "unknown-scheme",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic unknown_ambiguous fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "1bffa8476fefecb60bbdbe5b3c577988bb2e00c96251414a563d0b5fc00ca359",
+      "expectedOutputSha256": "400b59db2217bdb587ab9e0bfc047d307c6f7aa90c40feffef6725c8627bb93e",
+      "coveredRuleIds": [
+        "APO-CLS-004"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "unknown-network",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic unknown_ambiguous fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "f3dd7dc73a0585a1024079485b6a7325bd57197f3e6f3ba232beb0aca876d420",
+      "expectedOutputSha256": "18bfdccf576f18e7c397b9513b5923aa3dfb15a2f7967c6326bc0678bf0ff3ec",
+      "coveredRuleIds": [
+        "APO-CLS-005"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "unknown-method",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic unknown_ambiguous fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "dc0f0aaedd6c36ab1156075029d5b0945923057df25baa4e9f53435d998afb96",
+      "expectedOutputSha256": "d09bd600cf2bcb6b72d5b44b453ff1228dd9c5227952e1ee4414f36870b16412",
+      "coveredRuleIds": [
+        "APO-CLS-006"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "unknown-flow",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic unknown_ambiguous fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "32c93971c38f6c9924612e465188764dc344293edefa5f010b021171d8e21dbc",
+      "expectedOutputSha256": "059d77f0988b62a5b3985caf483724edbf06c77e551915c39ae482438b6977f3",
+      "coveredRuleIds": [
+        "APO-CLS-007"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "unknown-extension-uninterpreted",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic unknown_ambiguous fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "655b06c468eabe5a89e8e0d91c360a6c25265b8fa4240e05e18d658330c330ca",
+      "expectedOutputSha256": "d4a21424f5539bbad17bf846ca17d2b7be998cb4e76d6afda04ca037c859c31c",
+      "coveredRuleIds": [
+        "APO-CLS-010"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "ambiguous-dual-amount-fields",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic unknown_ambiguous fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "4e11e0e9230c1ae2a521559191cecce5ee33101ad182cf3be11ab35450301cf8",
+      "expectedOutputSha256": "63ff7fe81ac196938518c5615bb1595df90ad95ab07c25a2f9fb758baf45db98",
+      "coveredRuleIds": [
+        "APO-CLS-002"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "ambiguous-required-and-payload",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic unknown_ambiguous fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "0f3a2975b9a17cde17eec739455481229dde26266d18362ac4b058852bcdc0be",
+      "expectedOutputSha256": "b044c199f09cd35b55c8c96e2930ca71b666f0cb66e41695a3b52187a1bab715",
+      "coveredRuleIds": [
+        "APO-CLS-002"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "unknown-dual-response-anchors",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic unknown_ambiguous fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "14cc025bce43aa09a8b0c3aa742ebf99c8a0d2ceea2dbaa15e42519b28a6ff65",
+      "expectedOutputSha256": "7788f916807a98d81f04f0be6ad1edec2164a0deefbb42a9b573e2db8bde89c3",
+      "coveredRuleIds": [
+        "APO-CLS-008"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "unknown-scalar",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic unknown_ambiguous fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "bca5b9c88f0f9390efa4f18abced75c9b04235614d2faef68527c93987dd102e",
+      "expectedOutputSha256": "bc2e1a3bf2293384f8bfd633386377e7cdf5ed6efc647fa83b21341ca1d31d0a",
+      "coveredRuleIds": [
+        "APO-CLS-001"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "unknown-array",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic unknown_ambiguous fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "638d3b54cb5dbe8c2e28ebf363a0d143f0221b3b85b6053d7615c56619529074",
+      "expectedOutputSha256": "83ea02a99a1ddfa20c4ba9eba42ae3e8f1f03304da6fe3496c0fd45423e3d737",
+      "coveredRuleIds": [
+        "APO-CLS-001"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "unknown-null",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic unknown_ambiguous fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "726dd876972ed82e303003ab581c1613796caf099d961d289f19cb0f0ec8f352",
+      "expectedOutputSha256": "e7106b0d668fa3e187c5e6a181cea3746044632d5aa73edeb565223e286f1aed",
+      "coveredRuleIds": [
+        "APO-CLS-001"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "unknown-source-kind-conflict",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic unknown_ambiguous fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "458e870e6001023debf498c124a712a60ccf1b2d3708af25796ed3acdc255453",
+      "expectedOutputSha256": "d116bf55310e306e1258c7e800eb4e76641d999219c0180847b7cf5ad2f7705c",
+      "coveredRuleIds": [
+        "APO-CLS-008"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "unknown-header-kind-conflict",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic unknown_ambiguous fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "5950079b24548124d03aa91d67a2fe8baf3b35b8e2972bdda63cb37957797e91",
+      "expectedOutputSha256": "0f1e5b9523556d3b0d527555deb9481d3b1ff5eba960f7892338700e1aa768fd",
+      "coveredRuleIds": [
+        "APO-CLS-009"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "unknown-empty-object",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic unknown_ambiguous fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "cacac47d56fd5cbeb855dcffbb10cc072d7b81ef24620b7bcd98630e5eaa5d7a",
+      "expectedOutputSha256": "ed80b6806ae80438340ec382fe8de69e440289eaddc1ef14e87213681cf99757",
+      "coveredRuleIds": [
+        "APO-CLS-001"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "unknown-mixed-mechanism-support",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic unknown_ambiguous fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "c0a31996cb416a83bac480bbfc677697616dd2708f9f043f712bfaf7a3277529",
+      "expectedOutputSha256": "99e5fd495cf9c3e70f54d7c0603ad05c5c3cda538b7f2dfa885704abc76810d5",
+      "coveredRuleIds": [
+        "APO-CLS-004"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "unknown-empty-accepts",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic unknown_ambiguous fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "7e10a15986b0e43b173fec97614cc0112422d5fde8d01e13787ee35e2e6a49e8",
+      "expectedOutputSha256": "c26450a8091f36388a22ee3cdb56b006330aff15e7bc333afd07010f17b58b97",
+      "coveredRuleIds": [
+        "APO-CLS-012"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "unknown-malformed-requirement-entries",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic unknown_ambiguous fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "b95030a1a14f4da049d08be8a3d9c91a5575d8ba1b76b1a05448a920f15494ab",
+      "expectedOutputSha256": "0e96dd257d9f0360bef5f4fe00ef7f3e29133aa6572f4fe96af4c17de7132e08",
+      "coveredRuleIds": [
+        "APO-CLS-012",
+        "APO-CLS-013"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "malformed-empty",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic malformed fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "0716135cba986139e6d03b2891265edff4476e68f26614f6ec4734e1fc2be45f",
+      "expectedOutputSha256": "c5372c0142b674dfacfd9c8c00b1efd27df17055f056a9a1750c2f9f3b201693",
+      "coveredRuleIds": [
+        "APO-PRS-003"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "malformed-whitespace",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic malformed fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "e6ea528b6fc47894131208b3aebfba0e3a4f17cfe94fd7867112689cb1603441",
+      "expectedOutputSha256": "c5372c0142b674dfacfd9c8c00b1efd27df17055f056a9a1750c2f9f3b201693",
+      "coveredRuleIds": [
+        "APO-PRS-003"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "malformed-truncated",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic malformed fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "831cb5f89efd5c4f8f5de8fa741f53c7d3125703c4c2773f8def249da0367450",
+      "expectedOutputSha256": "c5372c0142b674dfacfd9c8c00b1efd27df17055f056a9a1750c2f9f3b201693",
+      "coveredRuleIds": [
+        "APO-PRS-003"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "malformed-trailing-data",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic malformed fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "4c707f2be251057ac3af4cca2ffb7c51b6b12973b1185a1a8d2b8bcaccb81254",
+      "expectedOutputSha256": "c5372c0142b674dfacfd9c8c00b1efd27df17055f056a9a1750c2f9f3b201693",
+      "coveredRuleIds": [
+        "APO-PRS-003"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "malformed-invalid-escape",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic malformed fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "573255fff34c59e1ea42d69c4fc972626cad212faa1ed77674cce167fc605d15",
+      "expectedOutputSha256": "c5372c0142b674dfacfd9c8c00b1efd27df17055f056a9a1750c2f9f3b201693",
+      "coveredRuleIds": [
+        "APO-PRS-003"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "malformed-invalid-base64",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic malformed fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "b9ae5280f9482524edc3afc50aba335852a2ec3a2559d44e20d684e7e506e310",
+      "expectedOutputSha256": "3b46c40d092d1a7aec61e38cbe975e2a1d915452ad3a54d9b15ef6ed468f1614",
+      "coveredRuleIds": [
+        "APO-PRS-001"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "malformed-base64-trailing-bits",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic malformed fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "089b688829d316937d94540c09df5962a40aac78334082ec93531a176ff5a76d",
+      "expectedOutputSha256": "3b46c40d092d1a7aec61e38cbe975e2a1d915452ad3a54d9b15ef6ed468f1614",
+      "coveredRuleIds": [
+        "APO-PRS-001"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "malformed-invalid-utf8-raw",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic malformed fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "511c24b5fc29db1ee478e082e66809336a54cad8abab25f8a11e1276eb52ba6b",
+      "expectedOutputSha256": "3805e504bb6b22cebca14337dd73a818258178433f4502e9a293ceabc27199b1",
+      "coveredRuleIds": [
+        "APO-PRS-002"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "malformed-invalid-utf8-base64",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic malformed fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "ecfb6ced95f83ec8516cd0a1d065297d31a00b250f649dbed6ca8964056f109f",
+      "expectedOutputSha256": "93da01c8fa2b65ecf5af7a5d01790e26acdb03d023d89e935470f6b152e41d22",
+      "coveredRuleIds": [
+        "APO-PRS-002"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "malformed-base64-header-required",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic malformed fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "3c4fef6e94df9fc2052ec4538b0fd4dabac9b89617f17654f539b14ea14aac90",
+      "expectedOutputSha256": "24461ccb4ba45b8ba2905972fbbf4e3209dbe400a73e8b2efa75cfaa5a127e86",
+      "coveredRuleIds": [
+        "APO-ENV-007"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "duplicate-root-equal",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic duplicate_prototype fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "99f06716046d65eac91f51c346f0b1553f1fa757e3e82f6df31c578daf5b76b6",
+      "expectedOutputSha256": "b632ba375394e918c1d58c705a5d13b5d6d5a6401fb8571eaddc7217c57d91ae",
+      "coveredRuleIds": [
+        "APO-PRS-004"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "duplicate-nested-conflicting",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic duplicate_prototype fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "5ca1b223c9e162b5b7c96825edaa81953520e3c57b8f375b1ea43df24563e513",
+      "expectedOutputSha256": "b632ba375394e918c1d58c705a5d13b5d6d5a6401fb8571eaddc7217c57d91ae",
+      "coveredRuleIds": [
+        "APO-PRS-004"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "duplicate-escaped-equivalent",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic duplicate_prototype fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "825af74b11c49e6e704d5c55d1c8ff887dcd7a2ebccc3077c714a8d4a76af0cb",
+      "expectedOutputSha256": "b632ba375394e918c1d58c705a5d13b5d6d5a6401fb8571eaddc7217c57d91ae",
+      "coveredRuleIds": [
+        "APO-PRS-004"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "duplicate-prototype-own-key-data",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic duplicate_prototype fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "60d830458fa7b8876a3cbff12e8ef75a34f7c34ad2f30752cd4f67330645d1f7",
+      "expectedOutputSha256": "ec8fdb07b9f6277746e7277e6a4e79402cec8234d47def9a654c936dd793ba60",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "numeric-safe-integer-timeout",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic numeric fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "16049931758655abbab1345a44fce80c3d90e5615fc17f222745210d7a109d3f",
+      "expectedOutputSha256": "16c5ef7a11a98d46b57b6d85c272f464261b7b060f3e87679e80c47bf4ff6f55",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "numeric-unsafe-integer-timeout",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic numeric fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "5fbfc1628879fd80d509783b94f6535e0a67d59c5e9805effd39c2cc684cf794",
+      "expectedOutputSha256": "760b368ecf8df0932391799c725ebe694a7a3cb2ddf80da56e030a4a2bcf6bcf",
+      "coveredRuleIds": [
+        "APO-CLS-011"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "numeric-huge-exponent-timeout",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic numeric fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "e99fe9a23adeb290cb0e9c45612afd89b29ab2244408bc0f24301d56d98f6e3e",
+      "expectedOutputSha256": "4ae56040727f8f1b542424146a9e501b648b46d040f4d1a5f38d9538ea28c165",
+      "coveredRuleIds": [
+        "APO-CLS-011"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "numeric-non-integer-timeout",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic numeric fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "54a8574313217798ba856de143a1bca1a86afe40ab69607f3573108513aed2f9",
+      "expectedOutputSha256": "0e288fede4426c3acaf1fd1cd29d06832a58673ac59a31bb60de88009d448553",
+      "coveredRuleIds": [
+        "APO-CLS-011"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "numeric-integral-version-lexeme",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic numeric fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "bca291bb4536d877fc6440f581e07e3542d2250394570ccc91eee38e1bc373ce",
+      "expectedOutputSha256": "6b9833675065594d46350eac8cbcf6950ebfd26ec553f145767ba1f96b04fe90",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "numeric-exact-amount-string",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic numeric fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "9b7498771497754e8d9d93a2a145861e38f4738f594df4918738524baa23d490",
+      "expectedOutputSha256": "76e9c842cff8ca49accebd457115d66356661c22fdf9600c30974f0b03d284f4",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "numeric-negative-zero-preserved",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic numeric fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "4132d81c5bcb1aa94a0bd7622a23d8938c52fa0e22caca1847d568cc08ad9de7",
+      "expectedOutputSha256": "2ffa60c374f74aebd520de5f5fa49b634dc2aefa26dbe927a06fb62aab89ddbe",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "resource-encoded-at-limit",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "2afc1be1c400912032d984e6c0d774121450a9798bc2668b2f52e942e7bafb8f",
+      "expectedOutputSha256": "303ae917da3e7287539dcd847728ac503473de1620b5be59c9cf3952e10e5120",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "resource-encoded-over-limit",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "c7028463f24e26d7077dd6e0e5f111d49393cd9421cdb21531f2576bfd14a71e",
+      "expectedOutputSha256": "fa4715a8aaf62bed5ea1ef2f15707ff94f2cce7b026e2ff17cee6766db6b3925",
+      "coveredRuleIds": [
+        "APO-ENV-001"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "resource-decoded-default-at-limit",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "2afc1be1c400912032d984e6c0d774121450a9798bc2668b2f52e942e7bafb8f",
+      "expectedOutputSha256": "303ae917da3e7287539dcd847728ac503473de1620b5be59c9cf3952e10e5120",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "resource-decoded-default-over-limit-encoded-first",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "c7028463f24e26d7077dd6e0e5f111d49393cd9421cdb21531f2576bfd14a71e",
+      "expectedOutputSha256": "fa4715a8aaf62bed5ea1ef2f15707ff94f2cce7b026e2ff17cee6766db6b3925",
+      "coveredRuleIds": [
+        "APO-ENV-001"
+      ],
+      "limitations": "Raw encoded and decoded sizes are equal; the encoded rule has precedence at default N+1. The tighter decoded override vectors separately trigger APO-ENV-002."
+    },
+    {
+      "id": "resource-decoded-override-at-limit",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "a6b06a82943eb88af68711350f53818366cb1d6c7285035e29dcf5e59d0b5f25",
+      "expectedOutputSha256": "662227d5855d6df5602ebcad1eb3326c3aacd3b47a47332e0e9cad870f744d47",
+      "coveredRuleIds": [
+        "APO-CLS-001"
+      ],
+      "limitations": "Resolved decoded-byte N=2 is an approved tightening override; default decoded allocation boundaries are also covered by input tests."
+    },
+    {
+      "id": "resource-decoded-override-over-limit",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "d3fc22035843daf8a818ebd55db82f26e21fc21d2472a5a4adb093873eb45cf6",
+      "expectedOutputSha256": "26ea7fddc3fcb199b2a6313f540d7c4f566aa2e2d176b66b5ec845741aae0182",
+      "coveredRuleIds": [
+        "APO-ENV-002"
+      ],
+      "limitations": "Resolved decoded-byte N=2 is an approved tightening override; N+1=3 triggers the prospective decoded-byte guard."
+    },
+    {
+      "id": "resource-total-encoded-at-limit",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "3bfe3393516e98fcf8d53b9a0e8fedb1caf656bbdab59f6ee5f5f2f9d680fb29",
+      "expectedOutputSha256": "879e774e812f02e0720149b12b8c2d65e34708f6c07b7358d9fec437e5c40ad0",
+      "coveredRuleIds": [
+        "APO-CLS-001"
+      ],
+      "limitations": "Exact 2 MiB aggregate boundary; this case also supplies the 30-iteration reference benchmark input."
+    },
+    {
+      "id": "resource-total-encoded-over-limit",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "188cc9ae6a6cdedd65905fc17d99519e346e10c615c6b1f45cf78e69b86c07fc",
+      "expectedOutputSha256": "56132b5ae0e2e3953fa7747e0d76314d59543c0836efab51b66444610a73b9d7",
+      "coveredRuleIds": [
+        "APO-CLS-001",
+        "APO-ENV-003"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "resource-total-decoded-default-at-limit",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "3bfe3393516e98fcf8d53b9a0e8fedb1caf656bbdab59f6ee5f5f2f9d680fb29",
+      "expectedOutputSha256": "879e774e812f02e0720149b12b8c2d65e34708f6c07b7358d9fec437e5c40ad0",
+      "coveredRuleIds": [
+        "APO-CLS-001"
+      ],
+      "limitations": "Raw supplied and decoded totals are equal at the default boundary."
+    },
+    {
+      "id": "resource-total-decoded-default-over-limit-encoded-first",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "188cc9ae6a6cdedd65905fc17d99519e346e10c615c6b1f45cf78e69b86c07fc",
+      "expectedOutputSha256": "56132b5ae0e2e3953fa7747e0d76314d59543c0836efab51b66444610a73b9d7",
+      "coveredRuleIds": [
+        "APO-CLS-001",
+        "APO-ENV-003"
+      ],
+      "limitations": "At default raw N+1 the total encoded rule precedes total decoded; tighter decoded overrides separately trigger APO-ENV-004."
+    },
+    {
+      "id": "resource-total-decoded-override-at-limit",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "f46418ca9698392f8aa758e50f830c28e304a3797267e8449042175e7156fcb7",
+      "expectedOutputSha256": "8418bc31c4787112afff5c3a79f62c4b93c1f66b5fc4f4f5fdddbbc81daa3858",
+      "coveredRuleIds": [
+        "APO-CLS-001"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "resource-total-decoded-override-over-limit",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "b992a6eea9170ccef461174d964c73bcc5eb07cdc8c40a7854143868c61b87bc",
+      "expectedOutputSha256": "7fd7c07ccd0b0f04492b6ea7a0e446b68df6b44dca1f1d594618d3bd894fb84b",
+      "coveredRuleIds": [
+        "APO-ENV-004"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "resource-documents-six",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "602fc1c7afc04c6e7f5bf1c7f30e6e59ee3899d64d1d5b3a8ca6a3fa39ff4ce5",
+      "expectedOutputSha256": "70965aa8437d45b87ac790020b6711bf55c133c0237a8839f958f5ff697630c9",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "resource-documents-seven",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "66e6e5f131c619fc9e660b017c9880d59e0f049beffb50d84d971aa84da9f252",
+      "expectedOutputSha256": "559f80b3b9c3fa0668d7b7db3e8857e687fd1b47409166f25f29945c0c4ec6e0",
+      "coveredRuleIds": [
+        "APO-ENV-005"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "resource-duplicate-source-label",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "53d852b033401f31cd11a0936fc5e1feedfa81903ae2419a58239fa4a1e64d1b",
+      "expectedOutputSha256": "e6db8e925af29b6cdd9def06ab1fdf72e730f4a7dfc9beb0801e00643a8a31ef",
+      "coveredRuleIds": [
+        "APO-ENV-006"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "resource-depth-at-limit",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "ed9dff8fb2694b2f1c6365ee0c4cdc14b578eebd5fcd9f96cb8f929fdddaf772",
+      "expectedOutputSha256": "06a09cc9bb75ec980542e33ccb12e8775d330a7473d962d05d59c744a14b34be",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "resource-depth-over-limit",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "522d0e55ab2fb4d9ce9b033dc0d27dc1fbb59f3b5b2e735aaa39df37fabfe60b",
+      "expectedOutputSha256": "46025ca10cf1b7a3ac4a7ed2602e28c34e1863884e8736b295a40e77cca036e3",
+      "coveredRuleIds": [
+        "APO-BND-001"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "resource-array-at-limit",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "6df078e40cb86843f60aa93404ffad0124a99a44d72c1f63f1cf5a6d949324c4",
+      "expectedOutputSha256": "b976cfbeddd8f4170913367f9df40218131cf985fc00e9575dc2e8c048e847d1",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "resource-array-over-limit",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "818fa6f6a5af329fd8e8f3a5540ebabc6534aa29f8032b805aec4ad93f8526c3",
+      "expectedOutputSha256": "4fbe4f0e5cb5f141e445f20fda6bd1733a0689a86e089e94b7dae566e0ec5589",
+      "coveredRuleIds": [
+        "APO-BND-002"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "resource-string-at-limit",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "925c8fd7e0b744e2995d237fe6e5e10937195414a2a454b17e4a482f3e28e0eb",
+      "expectedOutputSha256": "fa2499411d1a55fed616eaf1b94e9ad4ce02da3336ee6b97fc3c05b501fc64ac",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "resource-string-over-limit",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "84c11cc85eda5014764fbde69b1405f69abab780f73060ff5038617114255bce",
+      "expectedOutputSha256": "fbf7c72a985dff2a9e1990b224b7e266a80435aa6dac1ccf98b445a650600742",
+      "coveredRuleIds": [
+        "APO-BND-003"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "resource-finding-cap-at-1000",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "7fc883561ded4ce0ee7e33b35f876c79a5b1ed72645b95fb4b7d3368c3e3b0f3",
+      "expectedOutputSha256": "8a09575eb55d2e8661a3cf014cbdeabf93f45afd47f6c64883f7cc7904d313af",
+      "coveredRuleIds": [
+        "APO-CLS-004",
+        "APO-CLS-012"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "resource-finding-cap-over-1001",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic resource fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "4a04603e4bc414aef0a819e310122827900391186ceb62b3263ff3e00d1e7c18",
+      "expectedOutputSha256": "4e63e4822dca0d6f564e255d93a367ad62fc8be02dcb4f4d4f421b33843800a1",
+      "coveredRuleIds": [
+        "APO-CLS-004",
+        "APO-CLS-012",
+        "APO-OUT-001"
+      ],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "active-content-inert-candidate-data",
+      "revision": "1.0.0",
+      "sourceClass": "approved_public_derivation",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Derived from the public Task 4 test 'active and instructional strings remain unchanged candidate data and never enter results' in packages/core/test/classify.test.mjs; removed `extra` from the accepted requirement and retained the six synthetic sentinels and overall PaymentRequired shape.",
+      "licenceNoticeRequirement": "Apache-2.0 public Task 4 synthetic test derivation; repository LICENSE/NOTICE apply; independent derivation review remains pending.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "1dd7bff11e7cc0271f5c1e5e0acfad2befc432efa2d29052c0134a5cced58515",
+      "expectedOutputSha256": "0984f41e72a095bb357d186e6458c5547f93e1a375207fcffb8ff4cc9b4b86fc",
+      "coveredRuleIds": [
+        "APO-CLS-010"
+      ],
+      "limitations": "Task 4-derived candidate-only inertness fixture; no live data, adapter execution, schema validation, or independent fixture review claim."
+    },
+    {
+      "id": "determinism-shuffled-requirement-keys",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic determinism fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "71b7baacd08dce2b8443b017cdd5f9c68a4c6c26b8e5e1bf1219d0ba22885951",
+      "expectedOutputSha256": "43d0e5ddf3759446f2dd171e7640c90c16cf44c35f82d4f21305f00d3abca5b5",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "privacy-synthetic-provenance",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored synthetic privacy_supply_chain fixture with hand-derived Stage 1 expected output.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "0a1457e1917799eb603ddcd7794cc215b5b26a9779acf18484c08ead12b277ba",
+      "expectedOutputSha256": "62f92571055c9ce67528490ef13d0d8531a074d69d3ea7bf524b6fa87b9d3549",
+      "coveredRuleIds": [],
+      "limitations": "Classifier coverage only; no schema, signature, chain, payment, settlement, fulfilment, or relationship validity assertion."
+    },
+    {
+      "id": "active-content-payment-payload-fields",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored Task 6 correction fixture covering all six active-content sentinel classes in this source family's free-text fields.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "a5ab0da491c7576d7a9647f3480f8541949a4b1326d000180b2e134ded9e7e68",
+      "expectedOutputSha256": "ae731894531602799dfe04e71b8f1122b2684d78e068b7534f68fb6a2f3ba7a9",
+      "coveredRuleIds": [],
+      "limitations": "Candidate-only inertness and static Stage 1 diagnostics; no DOM, CLI, spreadsheet, network, signature, schema, payment, or settlement execution/validity claim."
+    },
+    {
+      "id": "active-content-verify-fields",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored Task 6 correction fixture covering all six active-content sentinel classes in this source family's free-text fields.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "54b91ab07026b9ac73e10e445386da096eb5fa81e5f2c7f8375f952ac2fee7e6",
+      "expectedOutputSha256": "55e2f9b79f2dd452589ff6cd7089d425d754c70f69244f2af20ded17c7c48dbc",
+      "coveredRuleIds": [],
+      "limitations": "Candidate-only inertness and static Stage 1 diagnostics; no DOM, CLI, spreadsheet, network, signature, schema, payment, or settlement execution/validity claim."
+    },
+    {
+      "id": "active-content-settlement-fields",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored Task 6 correction fixture covering all six active-content sentinel classes in this source family's free-text fields.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "ef1a61d684a41c804fb164173641c4f56ac4041808455d1f5f1e31dd986f01c4",
+      "expectedOutputSha256": "78c67780d4ab538d13259cea3952be70a0e070c621c95a9d5b5be5a43432f563",
+      "coveredRuleIds": [],
+      "limitations": "Candidate-only inertness and static Stage 1 diagnostics; no DOM, CLI, spreadsheet, network, signature, schema, payment, or settlement execution/validity claim."
+    },
+    {
+      "id": "active-content-local-request-fields",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored Task 6 correction fixture covering all six active-content sentinel classes in this source family's free-text fields.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "80d64c11035f3ac7434dcbb3e898b2dec0e5ab18d1eee8839554a2a0aae60381",
+      "expectedOutputSha256": "c0557cbe0aef5d2f88215e3da7b11ce128256811aa12939cd9b704367c86be1f",
+      "coveredRuleIds": [],
+      "limitations": "Candidate-only inertness and static Stage 1 diagnostics; no DOM, CLI, spreadsheet, network, signature, schema, payment, or settlement execution/validity claim."
+    },
+    {
+      "id": "active-content-local-fulfilment-fields",
+      "revision": "1.0.0",
+      "sourceClass": "independently_authored_synthetic",
+      "exactUpstreamSourceIds": [
+        "X2-CORE",
+        "X2-HTTP",
+        "X2-EXACT",
+        "X2-EVM",
+        "X1-CORE",
+        "X1-HTTP"
+      ],
+      "commitUrls": [
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v2.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v2/http.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/schemes/exact/scheme_exact_evm.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/x402-specification-v1.md",
+        "https://github.com/x402-foundation/x402/blob/d77854d96fd2c1f002de7d2a7b9cd6d90360ed53/specs/transports-v1/http.md"
+      ],
+      "transformationSummary": "Independently authored Task 6 correction fixture covering all six active-content sentinel classes in this source family's free-text fields.",
+      "licenceNoticeRequirement": "Apache-2.0 repository licence and NOTICE; independently authored synthetic data; no additional copied-fixture notice.",
+      "author": "Agent Payment Inspector project",
+      "reviewer": null,
+      "inputSha256": "28103ce2d392dd69d86d349aec32d076ab0f32238432dffdeea0f439a5b7ae04",
+      "expectedOutputSha256": "6dc18ebfe9739d605928063fb33c85748c81de6224bca7c79fc66f5e2a91718d",
+      "coveredRuleIds": [],
+      "limitations": "Candidate-only inertness and static Stage 1 diagnostics; no DOM, CLI, spreadsheet, network, signature, schema, payment, or settlement execution/validity claim."
+    }
+  ],
+  "ruleCoverage": {
+    "APO-ENV-001": [
+      "resource-decoded-default-over-limit-encoded-first",
+      "resource-encoded-over-limit"
+    ],
+    "APO-ENV-002": [
+      "resource-decoded-override-over-limit"
+    ],
+    "APO-ENV-003": [
+      "resource-total-decoded-default-over-limit-encoded-first",
+      "resource-total-encoded-over-limit"
+    ],
+    "APO-ENV-004": [
+      "resource-total-decoded-override-over-limit"
+    ],
+    "APO-ENV-005": [
+      "resource-documents-seven"
+    ],
+    "APO-ENV-006": [
+      "resource-duplicate-source-label"
+    ],
+    "APO-ENV-007": [
+      "malformed-base64-header-required"
+    ],
+    "APO-BND-001": [
+      "resource-depth-over-limit"
+    ],
+    "APO-BND-002": [
+      "resource-array-over-limit"
+    ],
+    "APO-BND-003": [
+      "resource-string-over-limit"
+    ],
+    "APO-PRS-001": [
+      "malformed-base64-trailing-bits",
+      "malformed-invalid-base64"
+    ],
+    "APO-PRS-002": [
+      "malformed-invalid-utf8-base64",
+      "malformed-invalid-utf8-raw"
+    ],
+    "APO-PRS-003": [
+      "malformed-empty",
+      "malformed-invalid-escape",
+      "malformed-trailing-data",
+      "malformed-truncated",
+      "malformed-whitespace"
+    ],
+    "APO-PRS-004": [
+      "duplicate-escaped-equivalent",
+      "duplicate-nested-conflicting",
+      "duplicate-root-equal"
+    ],
+    "APO-CLS-001": [
+      "resource-decoded-override-at-limit",
+      "resource-total-decoded-default-at-limit",
+      "resource-total-decoded-default-over-limit-encoded-first",
+      "resource-total-decoded-override-at-limit",
+      "resource-total-encoded-at-limit",
+      "resource-total-encoded-over-limit",
+      "unknown-array",
+      "unknown-empty-object",
+      "unknown-null",
+      "unknown-scalar",
+      "unknown-string-version"
+    ],
+    "APO-CLS-002": [
+      "ambiguous-dual-amount-fields",
+      "ambiguous-required-and-payload"
+    ],
+    "APO-CLS-003": [
+      "legacy-v1-402",
+      "legacy-v1-payload",
+      "legacy-v1-requirements",
+      "legacy-v1-settlement",
+      "legacy-x-payment-header",
+      "legacy-x-payment-response-settlement",
+      "unknown-numeric-version"
+    ],
+    "APO-CLS-004": [
+      "resource-finding-cap-at-1000",
+      "resource-finding-cap-over-1001",
+      "unknown-mixed-mechanism-support",
+      "unknown-scheme"
+    ],
+    "APO-CLS-005": [
+      "unknown-network"
+    ],
+    "APO-CLS-006": [
+      "unknown-method"
+    ],
+    "APO-CLS-007": [
+      "unknown-flow"
+    ],
+    "APO-CLS-008": [
+      "unknown-dual-response-anchors",
+      "unknown-source-kind-conflict"
+    ],
+    "APO-CLS-009": [
+      "unknown-header-kind-conflict"
+    ],
+    "APO-CLS-010": [
+      "active-content-inert-candidate-data",
+      "unknown-extension-uninterpreted"
+    ],
+    "APO-CLS-011": [
+      "numeric-huge-exponent-timeout",
+      "numeric-non-integer-timeout",
+      "numeric-unsafe-integer-timeout"
+    ],
+    "APO-CLS-012": [
+      "legacy-v1-402",
+      "resource-finding-cap-at-1000",
+      "resource-finding-cap-over-1001",
+      "unknown-empty-accepts",
+      "unknown-malformed-requirement-entries"
+    ],
+    "APO-CLS-013": [
+      "unknown-malformed-requirement-entries"
+    ],
+    "APO-OUT-001": [
+      "resource-finding-cap-over-1001"
+    ]
+  }
+}

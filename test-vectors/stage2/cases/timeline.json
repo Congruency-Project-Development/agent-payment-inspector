@@ -1,0 +1,273 @@
+{
+  "vectorRevision": "1.2.0",
+  "schemaVersion": "apo-x402-v2-local-schema:1.1.0",
+  "ruleVersion": "apo-stage2-rules:1.2.0",
+  "cases": [
+    {
+      "id": "known-equal-and-unknown-order",
+      "class": "timeline",
+      "inputs": [
+        {
+          "source": "resource_request",
+          "input": {
+            "url": "https://example.test/synthetic-resource?fixed=1#fragment",
+            "method": "POST",
+            "timestamp": "1970-01-01T00:00:30Z"
+          }
+        },
+        {
+          "source": "payment_requirements",
+          "input": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://example.test/synthetic-resource?fixed=1#fragment",
+              "description": "Synthetic",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "Synthetic Token",
+                  "version": "2"
+                }
+              }
+            ],
+            "extensions": {}
+          }
+        },
+        {
+          "source": "payment_authorisation",
+          "input": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://example.test/synthetic-resource?fixed=1#fragment"
+            },
+            "accepted": {
+              "scheme": "exact",
+              "network": "eip155:8453",
+              "amount": "1",
+              "asset": "0x3333333333333333333333333333333333333333",
+              "payTo": "0x2222222222222222222222222222222222222222",
+              "maxTimeoutSeconds": 60,
+              "extra": {
+                "name": "Synthetic Token",
+                "version": "2"
+              }
+            },
+            "payload": {
+              "signature": "0xa8f5b66d9125ae3f61b1ba10e26f8fbefc78b97a5f9631b717206aaec1ddda6c69a70c71d755276b734ea3e587fc181175ca66d5d9772aa0f663565851d2ba9e1b",
+              "authorization": {
+                "from": "0x5ab94c85590b18c5c669fa093f415bcb0916ccbd",
+                "to": "0x2222222222222222222222222222222222222222",
+                "value": "1",
+                "validAfter": "0",
+                "validBefore": "60",
+                "nonce": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              }
+            },
+            "extensions": {}
+          }
+        },
+        {
+          "source": "facilitator_response",
+          "input": {
+            "isValid": true,
+            "payer": "0x5ab94c85590b18c5c669fa093f415bcb0916ccbd"
+          }
+        },
+        {
+          "source": "settlement_response",
+          "input": {
+            "success": true,
+            "transaction": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "network": "eip155:8453",
+            "payer": "0x5ab94c85590b18c5c669fa093f415bcb0916ccbd",
+            "amount": "1"
+          }
+        },
+        {
+          "source": "fulfilment_response",
+          "input": {
+            "timestamp": "1970-01-01T00:00:45Z",
+            "status": "opaque"
+          }
+        }
+      ],
+      "options": {
+        "evaluationTime": "1970-01-01T00:00:59Z"
+      },
+      "expected": {
+        "conclusion": "VALID",
+        "checks": {
+          "schema_validation": "PASS",
+          "accepted_requirement": "PASS",
+          "resource_consistency": "PASS",
+          "amount_consistency": "PASS",
+          "asset_consistency": "PASS",
+          "network_consistency": "PASS",
+          "recipient_consistency": "PASS",
+          "payer_consistency": "PASS",
+          "signature_consistency": "PASS",
+          "authorization_window": "PASS",
+          "evaluation_time": "PASS",
+          "declared_responses": "PASS",
+          "replay_scope": "UNKNOWN"
+        },
+        "missingCategories": [],
+        "replayKinds": [
+          "historical_replay_not_evaluated"
+        ],
+        "timelineEventIds": [
+          "timeline-payment_authorisation-validity_boundary-/payload/authorization/validAfter",
+          "timeline-resource_request-local_observation-/timestamp",
+          "timeline-fulfilment_response-local_observation-/timestamp",
+          "timeline-payment_authorisation-validity_boundary-/payload/authorization/validBefore",
+          "timeline-payment_requirements-evidence_supplied-",
+          "timeline-payment_authorisation-evidence_supplied-",
+          "timeline-facilitator_response-evidence_supplied-",
+          "timeline-settlement_response-evidence_supplied-"
+        ],
+        "limitations": [
+          "declared_outcomes_are_supplied_claims",
+          "evidence_consistency_only",
+          "historical_replay_not_evaluated",
+          "signature_checked_offline_only"
+        ],
+        "findingRules": [
+          "APO-CLS-010",
+          "APO-REP-001"
+        ]
+      }
+    },
+    {
+      "id": "equal-timestamps-use-event-id",
+      "class": "timeline",
+      "inputs": [
+        {
+          "source": "resource_request",
+          "input": {
+            "url": "https://example.test/synthetic-resource?fixed=1#fragment",
+            "method": "POST",
+            "timestamp": "1970-01-01T00:00:00Z"
+          }
+        },
+        {
+          "source": "payment_requirements",
+          "input": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://example.test/synthetic-resource?fixed=1#fragment",
+              "description": "Synthetic",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "Synthetic Token",
+                  "version": "2"
+                }
+              }
+            ],
+            "extensions": {}
+          }
+        },
+        {
+          "source": "payment_authorisation",
+          "input": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://example.test/synthetic-resource?fixed=1#fragment"
+            },
+            "accepted": {
+              "scheme": "exact",
+              "network": "eip155:8453",
+              "amount": "1",
+              "asset": "0x3333333333333333333333333333333333333333",
+              "payTo": "0x2222222222222222222222222222222222222222",
+              "maxTimeoutSeconds": 60,
+              "extra": {
+                "name": "Synthetic Token",
+                "version": "2"
+              }
+            },
+            "payload": {
+              "signature": "0xa8f5b66d9125ae3f61b1ba10e26f8fbefc78b97a5f9631b717206aaec1ddda6c69a70c71d755276b734ea3e587fc181175ca66d5d9772aa0f663565851d2ba9e1b",
+              "authorization": {
+                "from": "0x5ab94c85590b18c5c669fa093f415bcb0916ccbd",
+                "to": "0x2222222222222222222222222222222222222222",
+                "value": "1",
+                "validAfter": "0",
+                "validBefore": "60",
+                "nonce": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              }
+            },
+            "extensions": {}
+          }
+        }
+      ],
+      "options": {
+        "evaluationTime": "1970-01-01T00:00:59Z"
+      },
+      "expected": {
+        "conclusion": "VALID",
+        "checks": {
+          "schema_validation": "PASS",
+          "accepted_requirement": "PASS",
+          "resource_consistency": "PASS",
+          "amount_consistency": "PASS",
+          "asset_consistency": "PASS",
+          "network_consistency": "PASS",
+          "recipient_consistency": "PASS",
+          "payer_consistency": "PASS",
+          "signature_consistency": "PASS",
+          "authorization_window": "PASS",
+          "evaluation_time": "PASS",
+          "declared_responses": "UNKNOWN",
+          "replay_scope": "UNKNOWN"
+        },
+        "missingCategories": [
+          "fulfilment_evidence",
+          "settlement_evidence",
+          "verification_evidence"
+        ],
+        "replayKinds": [
+          "historical_replay_not_evaluated"
+        ],
+        "timelineEventIds": [
+          "timeline-payment_authorisation-validity_boundary-/payload/authorization/validAfter",
+          "timeline-resource_request-local_observation-/timestamp",
+          "timeline-payment_authorisation-validity_boundary-/payload/authorization/validBefore",
+          "timeline-payment_requirements-evidence_supplied-",
+          "timeline-payment_authorisation-evidence_supplied-"
+        ],
+        "limitations": [
+          "evidence_consistency_only",
+          "fulfilment_evidence_absent",
+          "historical_replay_not_evaluated",
+          "settlement_evidence_absent",
+          "signature_checked_offline_only",
+          "verification_evidence_absent"
+        ],
+        "findingRules": [
+          "APO-CLS-010",
+          "APO-EVD-006",
+          "APO-EVD-007",
+          "APO-EVD-008",
+          "APO-REP-001"
+        ]
+      }
+    }
+  ]
+}

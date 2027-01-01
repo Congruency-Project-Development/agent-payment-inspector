@@ -1,0 +1,32 @@
+name: Share a result with someone else
+description: You need another person or system to check what the inspector found.
+labels: [interoperability]
+body:
+  - type: markdown
+    attributes:
+      value: "A portable, checkable record is not built. These answers help decide whether it should be. **Do not include payment data or name a customer.**"
+  - type: textarea
+    id: producer
+    attributes:
+      label: Who would produce the record?
+    validations:
+      required: true
+  - type: textarea
+    id: verifier
+    attributes:
+      label: Who would check it?
+      description: For example, a different company or a second piece of software.
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: What would they decide with it?
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: Why is the redacted export not enough?
+    validations:
+      required: true

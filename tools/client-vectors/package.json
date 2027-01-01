@@ -1,0 +1,23 @@
+{
+  "name": "@congruency-project/agent-payment-inspector-client-vectors",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Development-only generator for official x402 client interoperability vectors",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <27"
+  },
+  "scripts": {
+    "check": "node generate.mjs --check && node sign-synthetic.mjs",
+    "generate": "node generate.mjs --write && node sign-synthetic.mjs --write"
+  },
+  "devDependencies": {
+    "@x402/core": "2.35.0",
+    "@x402/evm": "2.35.0",
+    "viem": "2.58.18"
+  },
+  "overrides": {
+    "ws": "8.23.4"
+  }
+}

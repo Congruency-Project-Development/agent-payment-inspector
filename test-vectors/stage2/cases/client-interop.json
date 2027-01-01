@@ -1,0 +1,843 @@
+{
+  "vectorRevision": "1.2.0",
+  "schemaVersion": "apo-x402-v2-local-schema:1.1.0",
+  "ruleVersion": "apo-stage2-rules:1.2.0",
+  "cases": [
+    {
+      "id": "client-exact-eip3009",
+      "class": "client_interop",
+      "generatedFrom": "client-exact-eip3009",
+      "options": {
+        "evaluationTime": "2027-01-15T08:00:00Z"
+      },
+      "expected": {
+        "conclusion": "VALID",
+        "checks": {
+          "schema_validation": "PASS",
+          "accepted_requirement": "PASS",
+          "resource_consistency": "PASS",
+          "amount_consistency": "PASS",
+          "asset_consistency": "PASS",
+          "network_consistency": "PASS",
+          "recipient_consistency": "PASS",
+          "payer_consistency": "PASS",
+          "signature_consistency": "PASS",
+          "authorization_window": "PASS",
+          "evaluation_time": "PASS",
+          "declared_responses": "UNKNOWN",
+          "replay_scope": "UNKNOWN"
+        },
+        "missingCategories": [
+          "fulfilment_evidence",
+          "settlement_evidence",
+          "verification_evidence"
+        ],
+        "replayKinds": [
+          "historical_replay_not_evaluated"
+        ],
+        "timelineEventIds": [
+          "timeline-payment_authorisation-validity_boundary-/payload/authorization/validAfter",
+          "timeline-payment_authorisation-validity_boundary-/payload/authorization/validBefore",
+          "timeline-resource_request-evidence_supplied-",
+          "timeline-payment_requirements-evidence_supplied-",
+          "timeline-payment_authorisation-evidence_supplied-"
+        ],
+        "limitations": [
+          "evidence_consistency_only",
+          "fulfilment_evidence_absent",
+          "historical_replay_not_evaluated",
+          "settlement_evidence_absent",
+          "signature_checked_offline_only",
+          "verification_evidence_absent"
+        ],
+        "findingRules": [
+          "APO-CLS-010",
+          "APO-EVD-006",
+          "APO-EVD-007",
+          "APO-EVD-008",
+          "APO-REL-009",
+          "APO-REP-001"
+        ]
+      },
+      "inputs": [
+        {
+          "source": "resource_request",
+          "input": {
+            "url": "https://api.example.test/client-interop",
+            "method": "GET"
+          }
+        },
+        {
+          "source": "payment_requirements",
+          "input": {
+            "x402Version": 2,
+            "error": "PAYMENT-SIGNATURE header is required",
+            "resource": {
+              "url": "https://api.example.test/client-interop",
+              "description": "Synthetic resource",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:84532",
+                "amount": "10000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "Synthetic Token",
+                  "version": "2"
+                }
+              }
+            ],
+            "extensions": {}
+          }
+        },
+        {
+          "source": "payment_authorisation",
+          "input": {
+            "x402Version": 2,
+            "payload": {
+              "authorization": {
+                "from": "0x6bF8876B6b4BE50c20d0da799BCd1f12c9493Abf",
+                "to": "0x2222222222222222222222222222222222222222",
+                "value": "10000",
+                "validAfter": "0",
+                "validBefore": "1800000060",
+                "nonce": "0x84ef02ab1f6cf51640d8d3dbfd00b42c00e5fe0ae05544fd825dbff81bccd4a8"
+              },
+              "signature": "0xb7f89abaa77ea7f4ca62631e96bdd8a82c845e31e16c880ed9056977b1aa9bc22ddf4c3abfe675a195a332c04b52addd68fec8881a74de9fde3b4172c8c418c11c"
+            },
+            "extensions": {},
+            "resource": {
+              "url": "https://api.example.test/client-interop",
+              "description": "Synthetic resource",
+              "mimeType": "application/json"
+            },
+            "accepted": {
+              "scheme": "exact",
+              "network": "eip155:84532",
+              "amount": "10000",
+              "asset": "0x3333333333333333333333333333333333333333",
+              "payTo": "0x2222222222222222222222222222222222222222",
+              "maxTimeoutSeconds": 60,
+              "extra": {
+                "name": "Synthetic Token",
+                "version": "2"
+              }
+            }
+          }
+        }
+      ],
+      "headers": {
+        "PAYMENT-REQUIRED": "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQQVlNRU5ULVNJR05BVFVSRSBoZWFkZXIgaXMgcmVxdWlyZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwczovL2FwaS5leGFtcGxlLnRlc3QvY2xpZW50LWludGVyb3AiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyByZXNvdXJjZSIsIm1pbWVUeXBlIjoiYXBwbGljYXRpb24vanNvbiJ9LCJhY2NlcHRzIjpbeyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6ODQ1MzIiLCJhbW91bnQiOiIxMDAwMCIsImFzc2V0IjoiMHgzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzIiwicGF5VG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJTeW50aGV0aWMgVG9rZW4iLCJ2ZXJzaW9uIjoiMiJ9fV0sImV4dGVuc2lvbnMiOnt9fQ==",
+        "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicGF5bG9hZCI6eyJhdXRob3JpemF0aW9uIjp7ImZyb20iOiIweDZiRjg4NzZCNmI0QkU1MGMyMGQwZGE3OTlCQ2QxZjEyYzk0OTNBYmYiLCJ0byI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsInZhbHVlIjoiMTAwMDAiLCJ2YWxpZEFmdGVyIjoiMCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA2MCIsIm5vbmNlIjoiMHg4NGVmMDJhYjFmNmNmNTE2NDBkOGQzZGJmZDAwYjQyYzAwZTVmZTBhZTA1NTQ0ZmQ4MjVkYmZmODFiY2NkNGE4In0sInNpZ25hdHVyZSI6IjB4YjdmODlhYmFhNzdlYTdmNGNhNjI2MzFlOTZiZGQ4YTgyYzg0NWUzMWUxNmM4ODBlZDkwNTY5NzdiMWFhOWJjMjJkZGY0YzNhYmZlNjc1YTE5NWEzMzJjMDRiNTJhZGRkNjhmZWM4ODgxYTc0ZGU5ZmRlM2I0MTcyYzhjNDE4YzExYyJ9LCJleHRlbnNpb25zIjp7fSwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS50ZXN0L2NsaWVudC1pbnRlcm9wIiwiZGVzY3JpcHRpb24iOiJTeW50aGV0aWMgcmVzb3VyY2UiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMyIiwiYW1vdW50IjoiMTAwMDAiLCJhc3NldCI6IjB4MzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMyIsInBheVRvIjoiMHgyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwibWF4VGltZW91dFNlY29uZHMiOjYwLCJleHRyYSI6eyJuYW1lIjoiU3ludGhldGljIFRva2VuIiwidmVyc2lvbiI6IjIifX19"
+      }
+    },
+    {
+      "id": "client-exact-eip3009-last-valid-second",
+      "class": "client_interop",
+      "generatedFrom": "client-exact-eip3009",
+      "options": {
+        "evaluationTime": "2027-01-15T08:00:59Z"
+      },
+      "expected": {
+        "conclusion": "VALID",
+        "checks": {
+          "schema_validation": "PASS",
+          "accepted_requirement": "PASS",
+          "resource_consistency": "PASS",
+          "amount_consistency": "PASS",
+          "asset_consistency": "PASS",
+          "network_consistency": "PASS",
+          "recipient_consistency": "PASS",
+          "payer_consistency": "PASS",
+          "signature_consistency": "PASS",
+          "authorization_window": "PASS",
+          "evaluation_time": "PASS",
+          "declared_responses": "UNKNOWN",
+          "replay_scope": "UNKNOWN"
+        },
+        "missingCategories": [
+          "fulfilment_evidence",
+          "settlement_evidence",
+          "verification_evidence"
+        ],
+        "replayKinds": [
+          "historical_replay_not_evaluated"
+        ],
+        "timelineEventIds": [
+          "timeline-payment_authorisation-validity_boundary-/payload/authorization/validAfter",
+          "timeline-payment_authorisation-validity_boundary-/payload/authorization/validBefore",
+          "timeline-resource_request-evidence_supplied-",
+          "timeline-payment_requirements-evidence_supplied-",
+          "timeline-payment_authorisation-evidence_supplied-"
+        ],
+        "limitations": [
+          "evidence_consistency_only",
+          "fulfilment_evidence_absent",
+          "historical_replay_not_evaluated",
+          "settlement_evidence_absent",
+          "signature_checked_offline_only",
+          "verification_evidence_absent"
+        ],
+        "findingRules": [
+          "APO-CLS-010",
+          "APO-EVD-006",
+          "APO-EVD-007",
+          "APO-EVD-008",
+          "APO-REL-009",
+          "APO-REP-001"
+        ]
+      },
+      "inputs": [
+        {
+          "source": "resource_request",
+          "input": {
+            "url": "https://api.example.test/client-interop",
+            "method": "GET"
+          }
+        },
+        {
+          "source": "payment_requirements",
+          "input": {
+            "x402Version": 2,
+            "error": "PAYMENT-SIGNATURE header is required",
+            "resource": {
+              "url": "https://api.example.test/client-interop",
+              "description": "Synthetic resource",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:84532",
+                "amount": "10000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "Synthetic Token",
+                  "version": "2"
+                }
+              }
+            ],
+            "extensions": {}
+          }
+        },
+        {
+          "source": "payment_authorisation",
+          "input": {
+            "x402Version": 2,
+            "payload": {
+              "authorization": {
+                "from": "0x6bF8876B6b4BE50c20d0da799BCd1f12c9493Abf",
+                "to": "0x2222222222222222222222222222222222222222",
+                "value": "10000",
+                "validAfter": "0",
+                "validBefore": "1800000060",
+                "nonce": "0x84ef02ab1f6cf51640d8d3dbfd00b42c00e5fe0ae05544fd825dbff81bccd4a8"
+              },
+              "signature": "0xb7f89abaa77ea7f4ca62631e96bdd8a82c845e31e16c880ed9056977b1aa9bc22ddf4c3abfe675a195a332c04b52addd68fec8881a74de9fde3b4172c8c418c11c"
+            },
+            "extensions": {},
+            "resource": {
+              "url": "https://api.example.test/client-interop",
+              "description": "Synthetic resource",
+              "mimeType": "application/json"
+            },
+            "accepted": {
+              "scheme": "exact",
+              "network": "eip155:84532",
+              "amount": "10000",
+              "asset": "0x3333333333333333333333333333333333333333",
+              "payTo": "0x2222222222222222222222222222222222222222",
+              "maxTimeoutSeconds": 60,
+              "extra": {
+                "name": "Synthetic Token",
+                "version": "2"
+              }
+            }
+          }
+        }
+      ],
+      "headers": {
+        "PAYMENT-REQUIRED": "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQQVlNRU5ULVNJR05BVFVSRSBoZWFkZXIgaXMgcmVxdWlyZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwczovL2FwaS5leGFtcGxlLnRlc3QvY2xpZW50LWludGVyb3AiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyByZXNvdXJjZSIsIm1pbWVUeXBlIjoiYXBwbGljYXRpb24vanNvbiJ9LCJhY2NlcHRzIjpbeyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6ODQ1MzIiLCJhbW91bnQiOiIxMDAwMCIsImFzc2V0IjoiMHgzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzIiwicGF5VG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJTeW50aGV0aWMgVG9rZW4iLCJ2ZXJzaW9uIjoiMiJ9fV0sImV4dGVuc2lvbnMiOnt9fQ==",
+        "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicGF5bG9hZCI6eyJhdXRob3JpemF0aW9uIjp7ImZyb20iOiIweDZiRjg4NzZCNmI0QkU1MGMyMGQwZGE3OTlCQ2QxZjEyYzk0OTNBYmYiLCJ0byI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsInZhbHVlIjoiMTAwMDAiLCJ2YWxpZEFmdGVyIjoiMCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA2MCIsIm5vbmNlIjoiMHg4NGVmMDJhYjFmNmNmNTE2NDBkOGQzZGJmZDAwYjQyYzAwZTVmZTBhZTA1NTQ0ZmQ4MjVkYmZmODFiY2NkNGE4In0sInNpZ25hdHVyZSI6IjB4YjdmODlhYmFhNzdlYTdmNGNhNjI2MzFlOTZiZGQ4YTgyYzg0NWUzMWUxNmM4ODBlZDkwNTY5NzdiMWFhOWJjMjJkZGY0YzNhYmZlNjc1YTE5NWEzMzJjMDRiNTJhZGRkNjhmZWM4ODgxYTc0ZGU5ZmRlM2I0MTcyYzhjNDE4YzExYyJ9LCJleHRlbnNpb25zIjp7fSwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS50ZXN0L2NsaWVudC1pbnRlcm9wIiwiZGVzY3JpcHRpb24iOiJTeW50aGV0aWMgcmVzb3VyY2UiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMyIiwiYW1vdW50IjoiMTAwMDAiLCJhc3NldCI6IjB4MzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMyIsInBheVRvIjoiMHgyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwibWF4VGltZW91dFNlY29uZHMiOjYwLCJleHRyYSI6eyJuYW1lIjoiU3ludGhldGljIFRva2VuIiwidmVyc2lvbiI6IjIifX19"
+      }
+    },
+    {
+      "id": "client-exact-eip3009-at-expiry",
+      "class": "client_interop",
+      "generatedFrom": "client-exact-eip3009",
+      "options": {
+        "evaluationTime": "2027-01-15T08:01:00Z"
+      },
+      "expected": {
+        "conclusion": "INVALID",
+        "checks": {
+          "schema_validation": "PASS",
+          "accepted_requirement": "PASS",
+          "resource_consistency": "PASS",
+          "amount_consistency": "PASS",
+          "asset_consistency": "PASS",
+          "network_consistency": "PASS",
+          "recipient_consistency": "PASS",
+          "payer_consistency": "PASS",
+          "signature_consistency": "PASS",
+          "authorization_window": "FAIL",
+          "evaluation_time": "PASS",
+          "declared_responses": "UNKNOWN",
+          "replay_scope": "UNKNOWN"
+        },
+        "missingCategories": [
+          "fulfilment_evidence",
+          "settlement_evidence",
+          "verification_evidence"
+        ],
+        "replayKinds": [
+          "historical_replay_not_evaluated"
+        ],
+        "timelineEventIds": [
+          "timeline-payment_authorisation-validity_boundary-/payload/authorization/validAfter",
+          "timeline-payment_authorisation-validity_boundary-/payload/authorization/validBefore",
+          "timeline-resource_request-evidence_supplied-",
+          "timeline-payment_requirements-evidence_supplied-",
+          "timeline-payment_authorisation-evidence_supplied-"
+        ],
+        "limitations": [
+          "evidence_consistency_only",
+          "fulfilment_evidence_absent",
+          "historical_replay_not_evaluated",
+          "settlement_evidence_absent",
+          "signature_checked_offline_only",
+          "verification_evidence_absent"
+        ],
+        "findingRules": [
+          "APO-CLS-010",
+          "APO-EVD-006",
+          "APO-EVD-007",
+          "APO-EVD-008",
+          "APO-REL-009",
+          "APO-REL-011",
+          "APO-REP-001"
+        ]
+      },
+      "inputs": [
+        {
+          "source": "resource_request",
+          "input": {
+            "url": "https://api.example.test/client-interop",
+            "method": "GET"
+          }
+        },
+        {
+          "source": "payment_requirements",
+          "input": {
+            "x402Version": 2,
+            "error": "PAYMENT-SIGNATURE header is required",
+            "resource": {
+              "url": "https://api.example.test/client-interop",
+              "description": "Synthetic resource",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:84532",
+                "amount": "10000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "Synthetic Token",
+                  "version": "2"
+                }
+              }
+            ],
+            "extensions": {}
+          }
+        },
+        {
+          "source": "payment_authorisation",
+          "input": {
+            "x402Version": 2,
+            "payload": {
+              "authorization": {
+                "from": "0x6bF8876B6b4BE50c20d0da799BCd1f12c9493Abf",
+                "to": "0x2222222222222222222222222222222222222222",
+                "value": "10000",
+                "validAfter": "0",
+                "validBefore": "1800000060",
+                "nonce": "0x84ef02ab1f6cf51640d8d3dbfd00b42c00e5fe0ae05544fd825dbff81bccd4a8"
+              },
+              "signature": "0xb7f89abaa77ea7f4ca62631e96bdd8a82c845e31e16c880ed9056977b1aa9bc22ddf4c3abfe675a195a332c04b52addd68fec8881a74de9fde3b4172c8c418c11c"
+            },
+            "extensions": {},
+            "resource": {
+              "url": "https://api.example.test/client-interop",
+              "description": "Synthetic resource",
+              "mimeType": "application/json"
+            },
+            "accepted": {
+              "scheme": "exact",
+              "network": "eip155:84532",
+              "amount": "10000",
+              "asset": "0x3333333333333333333333333333333333333333",
+              "payTo": "0x2222222222222222222222222222222222222222",
+              "maxTimeoutSeconds": 60,
+              "extra": {
+                "name": "Synthetic Token",
+                "version": "2"
+              }
+            }
+          }
+        }
+      ],
+      "headers": {
+        "PAYMENT-REQUIRED": "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQQVlNRU5ULVNJR05BVFVSRSBoZWFkZXIgaXMgcmVxdWlyZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwczovL2FwaS5leGFtcGxlLnRlc3QvY2xpZW50LWludGVyb3AiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyByZXNvdXJjZSIsIm1pbWVUeXBlIjoiYXBwbGljYXRpb24vanNvbiJ9LCJhY2NlcHRzIjpbeyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6ODQ1MzIiLCJhbW91bnQiOiIxMDAwMCIsImFzc2V0IjoiMHgzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzIiwicGF5VG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJTeW50aGV0aWMgVG9rZW4iLCJ2ZXJzaW9uIjoiMiJ9fV0sImV4dGVuc2lvbnMiOnt9fQ==",
+        "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicGF5bG9hZCI6eyJhdXRob3JpemF0aW9uIjp7ImZyb20iOiIweDZiRjg4NzZCNmI0QkU1MGMyMGQwZGE3OTlCQ2QxZjEyYzk0OTNBYmYiLCJ0byI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsInZhbHVlIjoiMTAwMDAiLCJ2YWxpZEFmdGVyIjoiMCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA2MCIsIm5vbmNlIjoiMHg4NGVmMDJhYjFmNmNmNTE2NDBkOGQzZGJmZDAwYjQyYzAwZTVmZTBhZTA1NTQ0ZmQ4MjVkYmZmODFiY2NkNGE4In0sInNpZ25hdHVyZSI6IjB4YjdmODlhYmFhNzdlYTdmNGNhNjI2MzFlOTZiZGQ4YTgyYzg0NWUzMWUxNmM4ODBlZDkwNTY5NzdiMWFhOWJjMjJkZGY0YzNhYmZlNjc1YTE5NWEzMzJjMDRiNTJhZGRkNjhmZWM4ODgxYTc0ZGU5ZmRlM2I0MTcyYzhjNDE4YzExYyJ9LCJleHRlbnNpb25zIjp7fSwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS50ZXN0L2NsaWVudC1pbnRlcm9wIiwiZGVzY3JpcHRpb24iOiJTeW50aGV0aWMgcmVzb3VyY2UiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMyIiwiYW1vdW50IjoiMTAwMDAiLCJhc3NldCI6IjB4MzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMyIsInBheVRvIjoiMHgyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwibWF4VGltZW91dFNlY29uZHMiOjYwLCJleHRyYSI6eyJuYW1lIjoiU3ludGhldGljIFRva2VuIiwidmVyc2lvbiI6IjIifX19"
+      }
+    },
+    {
+      "id": "client-exact-eip3009-mixed-offers",
+      "class": "client_interop",
+      "generatedFrom": "client-exact-eip3009-mixed-offers",
+      "options": {
+        "evaluationTime": "2027-01-15T08:00:00Z"
+      },
+      "expected": {
+        "conclusion": "VALID",
+        "checks": {
+          "schema_validation": "PASS",
+          "accepted_requirement": "PASS",
+          "resource_consistency": "PASS",
+          "amount_consistency": "PASS",
+          "asset_consistency": "PASS",
+          "network_consistency": "PASS",
+          "recipient_consistency": "PASS",
+          "payer_consistency": "PASS",
+          "signature_consistency": "PASS",
+          "authorization_window": "PASS",
+          "evaluation_time": "PASS",
+          "declared_responses": "UNKNOWN",
+          "replay_scope": "UNKNOWN"
+        },
+        "missingCategories": [
+          "fulfilment_evidence",
+          "settlement_evidence",
+          "verification_evidence"
+        ],
+        "replayKinds": [
+          "historical_replay_not_evaluated"
+        ],
+        "timelineEventIds": [
+          "timeline-payment_authorisation-validity_boundary-/payload/authorization/validAfter",
+          "timeline-payment_authorisation-validity_boundary-/payload/authorization/validBefore",
+          "timeline-resource_request-evidence_supplied-",
+          "timeline-payment_requirements-evidence_supplied-",
+          "timeline-payment_authorisation-evidence_supplied-"
+        ],
+        "limitations": [
+          "evidence_consistency_only",
+          "fulfilment_evidence_absent",
+          "historical_replay_not_evaluated",
+          "other_offers_not_checked",
+          "settlement_evidence_absent",
+          "signature_checked_offline_only",
+          "verification_evidence_absent"
+        ],
+        "findingRules": [
+          "APO-CLS-005",
+          "APO-CLS-010",
+          "APO-EVD-006",
+          "APO-EVD-007",
+          "APO-EVD-008",
+          "APO-REL-009",
+          "APO-REP-001"
+        ]
+      },
+      "inputs": [
+        {
+          "source": "resource_request",
+          "input": {
+            "url": "https://api.example.test/client-interop",
+            "method": "GET"
+          }
+        },
+        {
+          "source": "payment_requirements",
+          "input": {
+            "x402Version": 2,
+            "error": "PAYMENT-SIGNATURE header is required",
+            "resource": {
+              "url": "https://api.example.test/client-interop",
+              "description": "Synthetic resource",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+                "amount": "10000",
+                "asset": "SyntheticMint",
+                "payTo": "SyntheticRecipient",
+                "maxTimeoutSeconds": 60,
+                "extra": {}
+              },
+              {
+                "scheme": "exact",
+                "network": "eip155:84532",
+                "amount": "10000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "Synthetic Token",
+                  "version": "2"
+                }
+              }
+            ],
+            "extensions": {}
+          }
+        },
+        {
+          "source": "payment_authorisation",
+          "input": {
+            "x402Version": 2,
+            "payload": {
+              "authorization": {
+                "from": "0x6bF8876B6b4BE50c20d0da799BCd1f12c9493Abf",
+                "to": "0x2222222222222222222222222222222222222222",
+                "value": "10000",
+                "validAfter": "0",
+                "validBefore": "1800000060",
+                "nonce": "0xf82667a24f8668519fa00a107a4c8b1bc1c599d1b17720c9a1045b890e40d1d0"
+              },
+              "signature": "0xc6cd25158750a31caf8719996c944518baca8f75e8f3e0a6c4f2e13660374bb03221ea5b6b6c31b779f0b798344d506eef0db6a5bb34b9a03aa9514bab01a7701c"
+            },
+            "extensions": {},
+            "resource": {
+              "url": "https://api.example.test/client-interop",
+              "description": "Synthetic resource",
+              "mimeType": "application/json"
+            },
+            "accepted": {
+              "scheme": "exact",
+              "network": "eip155:84532",
+              "amount": "10000",
+              "asset": "0x3333333333333333333333333333333333333333",
+              "payTo": "0x2222222222222222222222222222222222222222",
+              "maxTimeoutSeconds": 60,
+              "extra": {
+                "name": "Synthetic Token",
+                "version": "2"
+              }
+            }
+          }
+        }
+      ],
+      "headers": {
+        "PAYMENT-REQUIRED": "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQQVlNRU5ULVNJR05BVFVSRSBoZWFkZXIgaXMgcmVxdWlyZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwczovL2FwaS5leGFtcGxlLnRlc3QvY2xpZW50LWludGVyb3AiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyByZXNvdXJjZSIsIm1pbWVUeXBlIjoiYXBwbGljYXRpb24vanNvbiJ9LCJhY2NlcHRzIjpbeyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJzb2xhbmE6RXRXVFJBQlphWXE2aU1mZVlLb3VSdTE2NlZVMnhxYTEiLCJhbW91bnQiOiIxMDAwMCIsImFzc2V0IjoiU3ludGhldGljTWludCIsInBheVRvIjoiU3ludGhldGljUmVjaXBpZW50IiwibWF4VGltZW91dFNlY29uZHMiOjYwLCJleHRyYSI6e319LHsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMyIiwiYW1vdW50IjoiMTAwMDAiLCJhc3NldCI6IjB4MzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMyIsInBheVRvIjoiMHgyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwibWF4VGltZW91dFNlY29uZHMiOjYwLCJleHRyYSI6eyJuYW1lIjoiU3ludGhldGljIFRva2VuIiwidmVyc2lvbiI6IjIifX1dLCJleHRlbnNpb25zIjp7fX0=",
+        "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicGF5bG9hZCI6eyJhdXRob3JpemF0aW9uIjp7ImZyb20iOiIweDZiRjg4NzZCNmI0QkU1MGMyMGQwZGE3OTlCQ2QxZjEyYzk0OTNBYmYiLCJ0byI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsInZhbHVlIjoiMTAwMDAiLCJ2YWxpZEFmdGVyIjoiMCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA2MCIsIm5vbmNlIjoiMHhmODI2NjdhMjRmODY2ODUxOWZhMDBhMTA3YTRjOGIxYmMxYzU5OWQxYjE3NzIwYzlhMTA0NWI4OTBlNDBkMWQwIn0sInNpZ25hdHVyZSI6IjB4YzZjZDI1MTU4NzUwYTMxY2FmODcxOTk5NmM5NDQ1MThiYWNhOGY3NWU4ZjNlMGE2YzRmMmUxMzY2MDM3NGJiMDMyMjFlYTViNmI2YzMxYjc3OWYwYjc5ODM0NGQ1MDZlZWYwZGI2YTViYjM0YjlhMDNhYTk1MTRiYWIwMWE3NzAxYyJ9LCJleHRlbnNpb25zIjp7fSwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS50ZXN0L2NsaWVudC1pbnRlcm9wIiwiZGVzY3JpcHRpb24iOiJTeW50aGV0aWMgcmVzb3VyY2UiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMyIiwiYW1vdW50IjoiMTAwMDAiLCJhc3NldCI6IjB4MzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMyIsInBheVRvIjoiMHgyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwibWF4VGltZW91dFNlY29uZHMiOjYwLCJleHRyYSI6eyJuYW1lIjoiU3ludGhldGljIFRva2VuIiwidmVyc2lvbiI6IjIifX19"
+      }
+    },
+    {
+      "id": "client-exact-eip3009-extension",
+      "class": "client_interop",
+      "generatedFrom": "client-exact-eip3009-extension",
+      "options": {
+        "evaluationTime": "2027-01-15T08:00:00Z"
+      },
+      "expected": {
+        "conclusion": "CANNOT_DETERMINE",
+        "checks": {
+          "schema_validation": "UNKNOWN",
+          "accepted_requirement": "PASS",
+          "resource_consistency": "PASS",
+          "amount_consistency": "PASS",
+          "asset_consistency": "PASS",
+          "network_consistency": "PASS",
+          "recipient_consistency": "PASS",
+          "payer_consistency": "PASS",
+          "signature_consistency": "PASS",
+          "authorization_window": "PASS",
+          "evaluation_time": "PASS",
+          "declared_responses": "UNKNOWN",
+          "replay_scope": "UNKNOWN"
+        },
+        "missingCategories": [
+          "fulfilment_evidence",
+          "settlement_evidence",
+          "verification_evidence"
+        ],
+        "replayKinds": [
+          "historical_replay_not_evaluated"
+        ],
+        "timelineEventIds": [
+          "timeline-payment_authorisation-validity_boundary-/payload/authorization/validAfter",
+          "timeline-payment_authorisation-validity_boundary-/payload/authorization/validBefore",
+          "timeline-resource_request-evidence_supplied-",
+          "timeline-payment_requirements-evidence_supplied-",
+          "timeline-payment_authorisation-evidence_supplied-"
+        ],
+        "limitations": [
+          "evidence_consistency_only",
+          "extension_uninterpreted",
+          "fulfilment_evidence_absent",
+          "historical_replay_not_evaluated",
+          "settlement_evidence_absent",
+          "signature_checked_offline_only",
+          "verification_evidence_absent"
+        ],
+        "findingRules": [
+          "APO-CLS-010",
+          "APO-EVD-006",
+          "APO-EVD-007",
+          "APO-EVD-008",
+          "APO-REL-009",
+          "APO-REP-001",
+          "APO-SCH-009"
+        ]
+      },
+      "inputs": [
+        {
+          "source": "resource_request",
+          "input": {
+            "url": "https://api.example.test/client-interop",
+            "method": "GET"
+          }
+        },
+        {
+          "source": "payment_requirements",
+          "input": {
+            "x402Version": 2,
+            "error": "PAYMENT-SIGNATURE header is required",
+            "resource": {
+              "url": "https://api.example.test/client-interop",
+              "description": "Synthetic resource",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:84532",
+                "amount": "10000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "Synthetic Token",
+                  "version": "2"
+                }
+              }
+            ],
+            "extensions": {
+              "synthetic-extension": {
+                "info": {
+                  "note": "synthetic"
+                },
+                "schema": {}
+              }
+            }
+          }
+        },
+        {
+          "source": "payment_authorisation",
+          "input": {
+            "x402Version": 2,
+            "payload": {
+              "authorization": {
+                "from": "0x6bF8876B6b4BE50c20d0da799BCd1f12c9493Abf",
+                "to": "0x2222222222222222222222222222222222222222",
+                "value": "10000",
+                "validAfter": "0",
+                "validBefore": "1800000060",
+                "nonce": "0x1a594f186a34ba1164f2562f5d547ce660c6829773c70d23be4c1a17ee1d1752"
+              },
+              "signature": "0xf24c20c75841d59d5c85bc0259ce71d07fd6ed93466f924213f98edc7b7a1b9c18d2bbde70a1345f77981615af324bdb72ba54518f269861f8ca4e1847923ba81c"
+            },
+            "extensions": {
+              "synthetic-extension": {
+                "info": {
+                  "note": "synthetic"
+                },
+                "schema": {}
+              }
+            },
+            "resource": {
+              "url": "https://api.example.test/client-interop",
+              "description": "Synthetic resource",
+              "mimeType": "application/json"
+            },
+            "accepted": {
+              "scheme": "exact",
+              "network": "eip155:84532",
+              "amount": "10000",
+              "asset": "0x3333333333333333333333333333333333333333",
+              "payTo": "0x2222222222222222222222222222222222222222",
+              "maxTimeoutSeconds": 60,
+              "extra": {
+                "name": "Synthetic Token",
+                "version": "2"
+              }
+            }
+          }
+        }
+      ],
+      "headers": {
+        "PAYMENT-REQUIRED": "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQQVlNRU5ULVNJR05BVFVSRSBoZWFkZXIgaXMgcmVxdWlyZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwczovL2FwaS5leGFtcGxlLnRlc3QvY2xpZW50LWludGVyb3AiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyByZXNvdXJjZSIsIm1pbWVUeXBlIjoiYXBwbGljYXRpb24vanNvbiJ9LCJhY2NlcHRzIjpbeyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6ODQ1MzIiLCJhbW91bnQiOiIxMDAwMCIsImFzc2V0IjoiMHgzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzIiwicGF5VG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJTeW50aGV0aWMgVG9rZW4iLCJ2ZXJzaW9uIjoiMiJ9fV0sImV4dGVuc2lvbnMiOnsic3ludGhldGljLWV4dGVuc2lvbiI6eyJpbmZvIjp7Im5vdGUiOiJzeW50aGV0aWMifSwic2NoZW1hIjp7fX19fQ==",
+        "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicGF5bG9hZCI6eyJhdXRob3JpemF0aW9uIjp7ImZyb20iOiIweDZiRjg4NzZCNmI0QkU1MGMyMGQwZGE3OTlCQ2QxZjEyYzk0OTNBYmYiLCJ0byI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsInZhbHVlIjoiMTAwMDAiLCJ2YWxpZEFmdGVyIjoiMCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA2MCIsIm5vbmNlIjoiMHgxYTU5NGYxODZhMzRiYTExNjRmMjU2MmY1ZDU0N2NlNjYwYzY4Mjk3NzNjNzBkMjNiZTRjMWExN2VlMWQxNzUyIn0sInNpZ25hdHVyZSI6IjB4ZjI0YzIwYzc1ODQxZDU5ZDVjODViYzAyNTljZTcxZDA3ZmQ2ZWQ5MzQ2NmY5MjQyMTNmOThlZGM3YjdhMWI5YzE4ZDJiYmRlNzBhMTM0NWY3Nzk4MTYxNWFmMzI0YmRiNzJiYTU0NTE4ZjI2OTg2MWY4Y2E0ZTE4NDc5MjNiYTgxYyJ9LCJleHRlbnNpb25zIjp7InN5bnRoZXRpYy1leHRlbnNpb24iOnsiaW5mbyI6eyJub3RlIjoic3ludGhldGljIn0sInNjaGVtYSI6e319fSwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS50ZXN0L2NsaWVudC1pbnRlcm9wIiwiZGVzY3JpcHRpb24iOiJTeW50aGV0aWMgcmVzb3VyY2UiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMyIiwiYW1vdW50IjoiMTAwMDAiLCJhc3NldCI6IjB4MzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMyIsInBheVRvIjoiMHgyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwibWF4VGltZW91dFNlY29uZHMiOjYwLCJleHRyYSI6eyJuYW1lIjoiU3ludGhldGljIFRva2VuIiwidmVyc2lvbiI6IjIifX19"
+      }
+    },
+    {
+      "id": "client-exact-eip3009-known-extension",
+      "class": "client_interop",
+      "generatedFrom": "client-exact-eip3009-known-extension",
+      "options": {
+        "evaluationTime": "2027-01-15T08:00:00Z"
+      },
+      "expected": {
+        "conclusion": "VALID",
+        "checks": {
+          "schema_validation": "PASS",
+          "accepted_requirement": "PASS",
+          "resource_consistency": "PASS",
+          "amount_consistency": "PASS",
+          "asset_consistency": "PASS",
+          "network_consistency": "PASS",
+          "recipient_consistency": "PASS",
+          "payer_consistency": "PASS",
+          "signature_consistency": "PASS",
+          "authorization_window": "PASS",
+          "evaluation_time": "PASS",
+          "declared_responses": "UNKNOWN",
+          "replay_scope": "UNKNOWN"
+        },
+        "missingCategories": [
+          "fulfilment_evidence",
+          "settlement_evidence",
+          "verification_evidence"
+        ],
+        "replayKinds": [
+          "historical_replay_not_evaluated"
+        ],
+        "timelineEventIds": [
+          "timeline-payment_authorisation-validity_boundary-/payload/authorization/validAfter",
+          "timeline-payment_authorisation-validity_boundary-/payload/authorization/validBefore",
+          "timeline-resource_request-evidence_supplied-",
+          "timeline-payment_requirements-evidence_supplied-",
+          "timeline-payment_authorisation-evidence_supplied-"
+        ],
+        "limitations": [
+          "evidence_consistency_only",
+          "fulfilment_evidence_absent",
+          "historical_replay_not_evaluated",
+          "known_extension_not_checked",
+          "settlement_evidence_absent",
+          "signature_checked_offline_only",
+          "verification_evidence_absent"
+        ],
+        "findingRules": [
+          "APO-CLS-010",
+          "APO-EVD-006",
+          "APO-EVD-007",
+          "APO-EVD-008",
+          "APO-REL-009",
+          "APO-REP-001",
+          "APO-SCH-013"
+        ]
+      },
+      "inputs": [
+        {
+          "source": "resource_request",
+          "input": {
+            "url": "https://api.example.test/client-interop",
+            "method": "GET"
+          }
+        },
+        {
+          "source": "payment_requirements",
+          "input": {
+            "x402Version": 2,
+            "error": "PAYMENT-SIGNATURE header is required",
+            "resource": {
+              "url": "https://api.example.test/client-interop",
+              "description": "Synthetic resource",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:84532",
+                "amount": "10000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "Synthetic Token",
+                  "version": "2"
+                }
+              }
+            ],
+            "extensions": {
+              "bazaar": {
+                "info": {
+                  "note": "synthetic"
+                },
+                "schema": {}
+              }
+            }
+          }
+        },
+        {
+          "source": "payment_authorisation",
+          "input": {
+            "x402Version": 2,
+            "payload": {
+              "authorization": {
+                "from": "0x6bF8876B6b4BE50c20d0da799BCd1f12c9493Abf",
+                "to": "0x2222222222222222222222222222222222222222",
+                "value": "10000",
+                "validAfter": "0",
+                "validBefore": "1800000060",
+                "nonce": "0x590a335a495488bc515ca77cf32baf7a0b93a44c52db00e5399ee1fb692482e5"
+              },
+              "signature": "0x5f02c5aeeba9a3e9207cf8dc20f132243264c0b5460f412ec4a5ffd58b4fc4c7054c28aa950d1c84023cc6e17b8f807c1fe9802e32e9b958f080cad0f4cf7c001b"
+            },
+            "extensions": {
+              "bazaar": {
+                "info": {
+                  "note": "synthetic"
+                },
+                "schema": {}
+              }
+            },
+            "resource": {
+              "url": "https://api.example.test/client-interop",
+              "description": "Synthetic resource",
+              "mimeType": "application/json"
+            },
+            "accepted": {
+              "scheme": "exact",
+              "network": "eip155:84532",
+              "amount": "10000",
+              "asset": "0x3333333333333333333333333333333333333333",
+              "payTo": "0x2222222222222222222222222222222222222222",
+              "maxTimeoutSeconds": 60,
+              "extra": {
+                "name": "Synthetic Token",
+                "version": "2"
+              }
+            }
+          }
+        }
+      ],
+      "headers": {
+        "PAYMENT-REQUIRED": "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQQVlNRU5ULVNJR05BVFVSRSBoZWFkZXIgaXMgcmVxdWlyZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwczovL2FwaS5leGFtcGxlLnRlc3QvY2xpZW50LWludGVyb3AiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyByZXNvdXJjZSIsIm1pbWVUeXBlIjoiYXBwbGljYXRpb24vanNvbiJ9LCJhY2NlcHRzIjpbeyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6ODQ1MzIiLCJhbW91bnQiOiIxMDAwMCIsImFzc2V0IjoiMHgzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzIiwicGF5VG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJTeW50aGV0aWMgVG9rZW4iLCJ2ZXJzaW9uIjoiMiJ9fV0sImV4dGVuc2lvbnMiOnsiYmF6YWFyIjp7ImluZm8iOnsibm90ZSI6InN5bnRoZXRpYyJ9LCJzY2hlbWEiOnt9fX19",
+        "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicGF5bG9hZCI6eyJhdXRob3JpemF0aW9uIjp7ImZyb20iOiIweDZiRjg4NzZCNmI0QkU1MGMyMGQwZGE3OTlCQ2QxZjEyYzk0OTNBYmYiLCJ0byI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsInZhbHVlIjoiMTAwMDAiLCJ2YWxpZEFmdGVyIjoiMCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA2MCIsIm5vbmNlIjoiMHg1OTBhMzM1YTQ5NTQ4OGJjNTE1Y2E3N2NmMzJiYWY3YTBiOTNhNDRjNTJkYjAwZTUzOTllZTFmYjY5MjQ4MmU1In0sInNpZ25hdHVyZSI6IjB4NWYwMmM1YWVlYmE5YTNlOTIwN2NmOGRjMjBmMTMyMjQzMjY0YzBiNTQ2MGY0MTJlYzRhNWZmZDU4YjRmYzRjNzA1NGMyOGFhOTUwZDFjODQwMjNjYzZlMTdiOGY4MDdjMWZlOTgwMmUzMmU5Yjk1OGYwODBjYWQwZjRjZjdjMDAxYiJ9LCJleHRlbnNpb25zIjp7ImJhemFhciI6eyJpbmZvIjp7Im5vdGUiOiJzeW50aGV0aWMifSwic2NoZW1hIjp7fX19LCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwczovL2FwaS5leGFtcGxlLnRlc3QvY2xpZW50LWludGVyb3AiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyByZXNvdXJjZSIsIm1pbWVUeXBlIjoiYXBwbGljYXRpb24vanNvbiJ9LCJhY2NlcHRlZCI6eyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6ODQ1MzIiLCJhbW91bnQiOiIxMDAwMCIsImFzc2V0IjoiMHgzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzIiwicGF5VG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJTeW50aGV0aWMgVG9rZW4iLCJ2ZXJzaW9uIjoiMiJ9fX0="
+      }
+    }
+  ]
+}

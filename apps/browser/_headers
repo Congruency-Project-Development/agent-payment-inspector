@@ -1,0 +1,9 @@
+# Response headers for the static host. build.mjs inserts the page's Content Security Policy.
+/*
+  Content-Security-Policy: __PAGE_CSP__; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin

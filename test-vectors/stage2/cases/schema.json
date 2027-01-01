@@ -1,0 +1,1828 @@
+{
+  "vectorRevision": "1.2.0",
+  "schemaVersion": "apo-x402-v2-local-schema:1.1.0",
+  "ruleVersion": "apo-stage2-rules:1.2.0",
+  "cases": [
+    {
+      "id": "valid-payment-required",
+      "class": "schema_valid",
+      "source": "payment_requirements",
+      "input": {
+        "x402Version": 2,
+        "error": "Synthetic payment required",
+        "resource": {
+          "url": "https://example.test/synthetic-resource?fixed=1#fragment",
+          "description": "Synthetic resource",
+          "mimeType": "application/json",
+          "serviceName": "Synthetic Service",
+          "tags": [
+            "synthetic",
+            "test"
+          ],
+          "iconUrl": "https://example.test/icon.png"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "1",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "payTo": "0x2222222222222222222222222222222222222222",
+            "maxTimeoutSeconds": 60,
+            "extra": {
+              "name": "Synthetic Token",
+              "version": "2"
+            }
+          }
+        ],
+        "extensions": {}
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_requirements",
+            "kind": "x402.payment_required",
+            "candidateSha256": "2efadd536ae6c6a0e0a9d9947cb6e94e74eab386a80e9365c929dd0d2d982788"
+          }
+        ],
+        "findings": [],
+        "limitations": []
+      }
+    },
+    {
+      "id": "valid-standalone-requirements",
+      "class": "schema_valid",
+      "source": "payment_requirements",
+      "input": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "1",
+        "asset": "0x3333333333333333333333333333333333333333",
+        "payTo": "0x2222222222222222222222222222222222222222",
+        "maxTimeoutSeconds": 60,
+        "extra": {
+          "name": "Synthetic Token",
+          "version": "2"
+        }
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_requirements",
+            "kind": "x402.payment_requirements",
+            "candidateSha256": "e133c4ea317e5ff532a50514874cc4b4fb6c184792bf5e914a7a16d9a1c7edc8"
+          }
+        ],
+        "findings": [],
+        "limitations": []
+      }
+    },
+    {
+      "id": "valid-payment-payload-numeric-boundaries",
+      "class": "schema_valid",
+      "source": "payment_authorisation",
+      "input": {
+        "x402Version": 2,
+        "resource": {
+          "url": "https://example.test/synthetic-resource?fixed=1#fragment",
+          "description": "Synthetic resource",
+          "mimeType": "application/json",
+          "serviceName": "Synthetic Service",
+          "tags": [
+            "synthetic",
+            "test"
+          ],
+          "iconUrl": "https://example.test/icon.png"
+        },
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "asset": "0x3333333333333333333333333333333333333333",
+          "payTo": "0x2222222222222222222222222222222222222222",
+          "maxTimeoutSeconds": 9007199254740991.0,
+          "extra": {
+            "name": "Synthetic Token",
+            "version": "2"
+          }
+        },
+        "payload": {
+          "signature": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "authorization": {
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+            "validAfter": "9007199254740989",
+            "validBefore": "9007199254740991",
+            "nonce": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        },
+        "extensions": {}
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_authorisation",
+            "kind": "x402.payment_payload",
+            "candidateSha256": "6c37b60a654cc31ffd4e4638427f517e9dfc8cf16fb65daba1c985efcaae7c1a"
+          }
+        ],
+        "findings": [],
+        "limitations": []
+      }
+    },
+    {
+      "id": "valid-verify-true",
+      "class": "schema_valid",
+      "source": "facilitator_response",
+      "input": {
+        "isValid": true,
+        "payer": "0x1111111111111111111111111111111111111111",
+        "extra": {},
+        "extensions": {}
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "facilitator_response",
+            "kind": "x402.verify_response",
+            "candidateSha256": "15547b22174f28c8516bfada435cbf6458b1690a186a6012e3343b22e1f7b233"
+          }
+        ],
+        "findings": [],
+        "limitations": []
+      }
+    },
+    {
+      "id": "valid-verify-false",
+      "class": "schema_valid",
+      "source": "facilitator_response",
+      "input": {
+        "isValid": false,
+        "invalidReason": "invalid_payload",
+        "invalidMessage": "Synthetic invalid response",
+        "payer": "0x1111111111111111111111111111111111111111"
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "facilitator_response",
+            "kind": "x402.verify_response",
+            "candidateSha256": "ab233c70e79aa084d4c71a180a88da09cb6dfa07401c72be1ec943faa60fd437"
+          }
+        ],
+        "findings": [],
+        "limitations": []
+      }
+    },
+    {
+      "id": "valid-settlement-success",
+      "class": "schema_valid",
+      "source": "settlement_response",
+      "input": {
+        "success": true,
+        "transaction": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "network": "eip155:8453",
+        "payer": "0x1111111111111111111111111111111111111111",
+        "amount": "1",
+        "extensions": {}
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "settlement_response",
+            "kind": "x402.settlement_response",
+            "candidateSha256": "15169d5a482248bf3a916459c42c272dff7f6a8eb26814acb87a3e6a91080455"
+          }
+        ],
+        "findings": [],
+        "limitations": []
+      }
+    },
+    {
+      "id": "valid-settlement-failed-empty-transaction",
+      "class": "schema_valid",
+      "source": "settlement_response",
+      "input": {
+        "success": false,
+        "errorReason": "insufficient_funds",
+        "errorMessage": "Synthetic failure",
+        "transaction": "",
+        "network": "eip155:8453"
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "settlement_response",
+            "kind": "x402.settlement_response",
+            "candidateSha256": "dbef3936b203999dd6e60ace7c39ade699d062b494886cf324c2d80752fb3ef7"
+          }
+        ],
+        "findings": [],
+        "limitations": []
+      }
+    },
+    {
+      "id": "valid-settlement-pending-shape",
+      "class": "schema_valid",
+      "source": "settlement_response",
+      "input": {
+        "success": false,
+        "errorReason": "settlement_pending",
+        "transaction": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "network": "eip155:8453"
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "settlement_response",
+            "kind": "x402.settlement_response",
+            "candidateSha256": "9d44283b30ab6ba70d16179c4781c3f869bdd208344dd0a00fe9594d6e073828"
+          }
+        ],
+        "findings": [],
+        "limitations": []
+      }
+    },
+    {
+      "id": "valid-local-resource-request",
+      "class": "schema_valid",
+      "source": "resource_request",
+      "input": {
+        "url": "https://example.test/synthetic-resource?fixed=1#fragment",
+        "method": "POST",
+        "timestamp": "2000-01-01T00:00:00+05:30"
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "resource_request",
+            "kind": "local.resource_request",
+            "candidateSha256": "43f7fa72c1f737aa7a5929942a542af81ac2f32b59cf56059534d1a12efad037"
+          }
+        ],
+        "findings": [],
+        "limitations": []
+      }
+    },
+    {
+      "id": "valid-local-fulfilment-opaque",
+      "class": "schema_valid",
+      "source": "fulfilment_response",
+      "input": {
+        "timestamp": "2000-01-01T00:00:00Z",
+        "status": "opaque-application-data",
+        "body": {
+          "arbitrary": [
+            "retained",
+            "uninterpreted"
+          ]
+        }
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "fulfilment_response",
+            "kind": "local.fulfilment_response",
+            "candidateSha256": "0fa7f72ead59a4e3dfa1f235ad4abbca719a2ed3b3f003e781419e86827c2e62"
+          }
+        ],
+        "findings": [],
+        "limitations": []
+      }
+    },
+    {
+      "id": "invalid-required-property-missing",
+      "class": "schema_invalid",
+      "source": "resource_request",
+      "input": {},
+      "expected": {
+        "documents": [
+          {
+            "source": "resource_request",
+            "kind": "local.resource_request",
+            "candidateSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-resource_request-APO-SCH-001-/url",
+            "ruleId": "APO-SCH-001",
+            "messageKey": "required_property_missing",
+            "effect": "INVALID",
+            "source": "resource_request",
+            "pointer": "/url",
+            "evidence": [
+              {
+                "source": "resource_request",
+                "pointer": "/url"
+              }
+            ]
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "id": "invalid-wrong-json-type",
+      "class": "schema_invalid",
+      "source": "payment_requirements",
+      "input": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": 1,
+        "asset": "0x3333333333333333333333333333333333333333",
+        "payTo": "0x2222222222222222222222222222222222222222",
+        "maxTimeoutSeconds": 60,
+        "extra": {
+          "name": "Synthetic Token",
+          "version": "2"
+        }
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_requirements",
+            "kind": "unknown",
+            "candidateSha256": "cd1832f98fdf4d6c42ee304130be81c52d6620526cc77e3375c4dd9f1ebda26b"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-payment_requirements-APO-SCH-002-/amount",
+            "ruleId": "APO-SCH-002",
+            "messageKey": "wrong_json_type",
+            "effect": "INVALID",
+            "source": "payment_requirements",
+            "pointer": "/amount",
+            "evidence": [
+              {
+                "source": "payment_requirements",
+                "pointer": "/amount"
+              }
+            ]
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "id": "invalid-root-json-type",
+      "class": "schema_invalid",
+      "source": "payment_requirements",
+      "input": [],
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_requirements",
+            "kind": "unknown",
+            "candidateSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-payment_requirements-APO-SCH-002-",
+            "ruleId": "APO-SCH-002",
+            "messageKey": "wrong_json_type",
+            "effect": "INVALID",
+            "source": "payment_requirements",
+            "pointer": "",
+            "evidence": [
+              {
+                "source": "payment_requirements",
+                "pointer": ""
+              }
+            ]
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "id": "invalid-noncanonical-decimal",
+      "class": "schema_invalid",
+      "source": "payment_requirements",
+      "input": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "01",
+        "asset": "0x3333333333333333333333333333333333333333",
+        "payTo": "0x2222222222222222222222222222222222222222",
+        "maxTimeoutSeconds": 60,
+        "extra": {
+          "name": "Synthetic Token",
+          "version": "2"
+        }
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_requirements",
+            "kind": "x402.payment_requirements",
+            "candidateSha256": "5f58b11f810dff438f89c02c81000fa52f32058e2c0fe0785720a21e54f733dd"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-payment_requirements-APO-SCH-003-/amount",
+            "ruleId": "APO-SCH-003",
+            "messageKey": "noncanonical_decimal",
+            "effect": "INVALID",
+            "source": "payment_requirements",
+            "pointer": "/amount",
+            "evidence": [
+              {
+                "source": "payment_requirements",
+                "pointer": "/amount"
+              }
+            ]
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "id": "invalid-uint256-overflow",
+      "class": "schema_invalid",
+      "source": "payment_requirements",
+      "input": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+        "asset": "0x3333333333333333333333333333333333333333",
+        "payTo": "0x2222222222222222222222222222222222222222",
+        "maxTimeoutSeconds": 60,
+        "extra": {
+          "name": "Synthetic Token",
+          "version": "2"
+        }
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_requirements",
+            "kind": "x402.payment_requirements",
+            "candidateSha256": "3cb3564c6bc3f854eecb1d5f8b3255d9d6ca5b03423a417eebf3682d6c7d01fc"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-payment_requirements-APO-SCH-003-/amount",
+            "ruleId": "APO-SCH-003",
+            "messageKey": "noncanonical_decimal",
+            "effect": "INVALID",
+            "source": "payment_requirements",
+            "pointer": "/amount",
+            "evidence": [
+              {
+                "source": "payment_requirements",
+                "pointer": "/amount"
+              }
+            ]
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "id": "invalid-requirement-evm-encodings",
+      "class": "schema_invalid",
+      "source": "payment_requirements",
+      "input": {
+        "scheme": "exact",
+        "network": "eip155:01",
+        "amount": "1",
+        "asset": "not-an-address",
+        "payTo": "0x1234",
+        "maxTimeoutSeconds": 60,
+        "extra": {
+          "name": "Synthetic Token",
+          "version": "2"
+        }
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_requirements",
+            "kind": "x402.payment_requirements",
+            "candidateSha256": "801552b0562d644a61723599d2baf202adb2ee9c982c6f4977fe8d074f18167f"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-payment_requirements-APO-SCH-004-/asset",
+            "ruleId": "APO-SCH-004",
+            "messageKey": "evm_encoding_invalid",
+            "effect": "INVALID",
+            "source": "payment_requirements",
+            "pointer": "/asset",
+            "evidence": [
+              {
+                "source": "payment_requirements",
+                "pointer": "/asset"
+              }
+            ]
+          },
+          {
+            "findingId": "schema-payment_requirements-APO-SCH-004-/network",
+            "ruleId": "APO-SCH-004",
+            "messageKey": "evm_encoding_invalid",
+            "effect": "INVALID",
+            "source": "payment_requirements",
+            "pointer": "/network",
+            "evidence": [
+              {
+                "source": "payment_requirements",
+                "pointer": "/network"
+              }
+            ]
+          },
+          {
+            "findingId": "schema-payment_requirements-APO-SCH-004-/payTo",
+            "ruleId": "APO-SCH-004",
+            "messageKey": "evm_encoding_invalid",
+            "effect": "INVALID",
+            "source": "payment_requirements",
+            "pointer": "/payTo",
+            "evidence": [
+              {
+                "source": "payment_requirements",
+                "pointer": "/payTo"
+              }
+            ]
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "id": "invalid-authorization-evm-encodings",
+      "class": "schema_invalid",
+      "source": "payment_authorisation",
+      "input": {
+        "x402Version": 2,
+        "resource": {
+          "url": "https://example.test/synthetic-resource?fixed=1#fragment",
+          "description": "Synthetic resource",
+          "mimeType": "application/json",
+          "serviceName": "Synthetic Service",
+          "tags": [
+            "synthetic",
+            "test"
+          ],
+          "iconUrl": "https://example.test/icon.png"
+        },
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1",
+          "asset": "0x3333333333333333333333333333333333333333",
+          "payTo": "0x2222222222222222222222222222222222222222",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Synthetic Token",
+            "version": "2"
+          }
+        },
+        "payload": {
+          "signature": "0x12",
+          "authorization": {
+            "from": "0x1234",
+            "to": "0x2222222222222222222222222222222222222222",
+            "value": "1",
+            "validAfter": "0",
+            "validBefore": "60",
+            "nonce": "0x1234"
+          }
+        },
+        "extensions": {}
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_authorisation",
+            "kind": "x402.payment_payload",
+            "candidateSha256": "ab51fac9c84dc9c1bd65afdba0e5ad0b33b5a9ba40e88a7058ae5924a370ef7b"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-payment_authorisation-APO-SCH-004-/payload/authorization/from",
+            "ruleId": "APO-SCH-004",
+            "messageKey": "evm_encoding_invalid",
+            "effect": "INVALID",
+            "source": "payment_authorisation",
+            "pointer": "/payload/authorization/from",
+            "evidence": [
+              {
+                "source": "payment_authorisation",
+                "pointer": "/payload/authorization/from"
+              }
+            ]
+          },
+          {
+            "findingId": "schema-payment_authorisation-APO-SCH-004-/payload/authorization/nonce",
+            "ruleId": "APO-SCH-004",
+            "messageKey": "evm_encoding_invalid",
+            "effect": "INVALID",
+            "source": "payment_authorisation",
+            "pointer": "/payload/authorization/nonce",
+            "evidence": [
+              {
+                "source": "payment_authorisation",
+                "pointer": "/payload/authorization/nonce"
+              }
+            ]
+          },
+          {
+            "findingId": "schema-payment_authorisation-APO-SCH-012-/payload/signature",
+            "ruleId": "APO-SCH-012",
+            "messageKey": "signature_form_unsupported",
+            "effect": "CANNOT_DETERMINE",
+            "source": "payment_authorisation",
+            "pointer": "/payload/signature",
+            "evidence": [
+              {
+                "source": "payment_authorisation",
+                "pointer": "/payload/signature"
+              }
+            ]
+          }
+        ],
+        "limitations": ["signature_form_unsupported"]
+      }
+    },
+    {
+      "id": "invalid-http-resource",
+      "class": "schema_invalid",
+      "source": "resource_request",
+      "input": {
+        "url": "/relative",
+        "method": "BAD METHOD"
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "resource_request",
+            "kind": "local.resource_request",
+            "candidateSha256": "d1194755d690a6eaf2b3e5c5a9a4d0d740bc6bfafaccfa6ff572c21b73ad2982"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-resource_request-APO-SCH-005-/method",
+            "ruleId": "APO-SCH-005",
+            "messageKey": "http_resource_invalid",
+            "effect": "INVALID",
+            "source": "resource_request",
+            "pointer": "/method",
+            "evidence": [
+              {
+                "source": "resource_request",
+                "pointer": "/method"
+              }
+            ]
+          },
+          {
+            "findingId": "schema-resource_request-APO-SCH-005-/url",
+            "ruleId": "APO-SCH-005",
+            "messageKey": "http_resource_invalid",
+            "effect": "INVALID",
+            "source": "resource_request",
+            "pointer": "/url",
+            "evidence": [
+              {
+                "source": "resource_request",
+                "pointer": "/url"
+              }
+            ]
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "id": "invalid-timestamp",
+      "class": "schema_invalid",
+      "source": "resource_request",
+      "input": {
+        "url": "https://example.test/synthetic",
+        "timestamp": "2024-01-01T00:00:00.1Z"
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "resource_request",
+            "kind": "local.resource_request",
+            "candidateSha256": "ade7fb234f3c6ff13f9f3685aa9aa30bbd4662c91c85b11dff8a3c530e4ba400"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-resource_request-APO-SCH-006-/timestamp",
+            "ruleId": "APO-SCH-006",
+            "messageKey": "timestamp_invalid",
+            "effect": "INVALID",
+            "source": "resource_request",
+            "pointer": "/timestamp",
+            "evidence": [
+              {
+                "source": "resource_request",
+                "pointer": "/timestamp"
+              }
+            ]
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "id": "invalid-empty-accepts",
+      "class": "schema_invalid",
+      "source": "payment_requirements",
+      "input": {
+        "x402Version": 2,
+        "error": "Synthetic payment required",
+        "resource": {
+          "url": "https://example.test/synthetic-resource?fixed=1#fragment",
+          "description": "Synthetic resource",
+          "mimeType": "application/json",
+          "serviceName": "Synthetic Service",
+          "tags": [
+            "synthetic",
+            "test"
+          ],
+          "iconUrl": "https://example.test/icon.png"
+        },
+        "accepts": [],
+        "extensions": {}
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_requirements",
+            "kind": "x402.payment_required",
+            "candidateSha256": "853068e9627b78baa3a53d80e3b6dec61f0f40eb9e0db86447e54924ac949929"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-payment_requirements-APO-SCH-007-/accepts",
+            "ruleId": "APO-SCH-007",
+            "messageKey": "empty_accepts",
+            "effect": "INVALID",
+            "source": "payment_requirements",
+            "pointer": "/accepts",
+            "evidence": [
+              {
+                "source": "payment_requirements",
+                "pointer": "/accepts"
+              }
+            ]
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "id": "invalid-required-eip3009-extra",
+      "class": "schema_invalid",
+      "source": "payment_requirements",
+      "input": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "1",
+        "asset": "0x3333333333333333333333333333333333333333",
+        "payTo": "0x2222222222222222222222222222222222222222",
+        "maxTimeoutSeconds": 60,
+        "extra": {}
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_requirements",
+            "kind": "x402.payment_requirements",
+            "candidateSha256": "42c12b1b3514e20aebc6a996bdf606358031fb5a4fb4e9c3dfb68f93561470fa"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-payment_requirements-APO-SCH-008-/extra/name",
+            "ruleId": "APO-SCH-008",
+            "messageKey": "required_eip3009_extra_missing",
+            "effect": "INVALID",
+            "source": "payment_requirements",
+            "pointer": "/extra/name",
+            "evidence": [
+              {
+                "source": "payment_requirements",
+                "pointer": "/extra/name"
+              }
+            ]
+          },
+          {
+            "findingId": "schema-payment_requirements-APO-SCH-008-/extra/version",
+            "ruleId": "APO-SCH-008",
+            "messageKey": "required_eip3009_extra_missing",
+            "effect": "INVALID",
+            "source": "payment_requirements",
+            "pointer": "/extra/version",
+            "evidence": [
+              {
+                "source": "payment_requirements",
+                "pointer": "/extra/version"
+              }
+            ]
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "id": "invalid-nonempty-extensions",
+      "class": "schema_invalid",
+      "source": "payment_requirements",
+      "input": {
+        "x402Version": 2,
+        "error": "Synthetic payment required",
+        "resource": {
+          "url": "https://example.test/synthetic-resource?fixed=1#fragment",
+          "description": "Synthetic resource",
+          "mimeType": "application/json",
+          "serviceName": "Synthetic Service",
+          "tags": [
+            "synthetic",
+            "test"
+          ],
+          "iconUrl": "https://example.test/icon.png"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "1",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "payTo": "0x2222222222222222222222222222222222222222",
+            "maxTimeoutSeconds": 60,
+            "extra": {
+              "name": "Synthetic Token",
+              "version": "2"
+            }
+          }
+        ],
+        "extensions": {
+          "demo": {
+            "info": {},
+            "schema": {}
+          }
+        }
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_requirements",
+            "kind": "x402.payment_required",
+            "candidateSha256": "c10edb70219756cd008d682190bdb8aca8b86ec4aaf9da4d515fa7a5d0a69c0c"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-payment_requirements-APO-SCH-009-/extensions",
+            "ruleId": "APO-SCH-009",
+            "messageKey": "extension_uninterpreted",
+            "effect": "CANNOT_DETERMINE",
+            "source": "payment_requirements",
+            "pointer": "/extensions",
+            "evidence": [
+              {
+                "source": "payment_requirements",
+                "pointer": "/extensions"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "extension_uninterpreted"
+        ]
+      }
+    },
+    {
+      "id": "informational-unknown-property",
+      "class": "schema_invalid",
+      "source": "payment_requirements",
+      "input": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "1",
+        "asset": "0x3333333333333333333333333333333333333333",
+        "payTo": "0x2222222222222222222222222222222222222222",
+        "maxTimeoutSeconds": 60,
+        "extra": {
+          "name": "Synthetic Token",
+          "version": "2"
+        },
+        "unknownFutureField": {
+          "retained": "without-traversal"
+        }
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_requirements",
+            "kind": "x402.payment_requirements",
+            "candidateSha256": "b9e89178fa29c80d1a5efa82f6adf58e036b545ee27b005ad22698390d6c842d"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-payment_requirements-APO-SCH-010-/unknownFutureField",
+            "ruleId": "APO-SCH-010",
+            "messageKey": "unknown_property_uninterpreted",
+            "effect": "NONE",
+            "source": "payment_requirements",
+            "pointer": "/unknownFutureField",
+            "evidence": [
+              {
+                "source": "payment_requirements",
+                "pointer": "/unknownFutureField"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "unknown_property_uninterpreted"
+        ]
+      }
+    },
+    {
+      "id": "invalid-verify-response-shape",
+      "class": "schema_invalid",
+      "source": "facilitator_response",
+      "input": {
+        "isValid": true,
+        "invalidReason": "invalid_payload"
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "facilitator_response",
+            "kind": "x402.verify_response",
+            "candidateSha256": "a6025f0b9fd1dae73d5c7941e7c05a1bdabdc65d4d005117afc0e5c7267cca06"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-facilitator_response-APO-SCH-011-/invalidReason",
+            "ruleId": "APO-SCH-011",
+            "messageKey": "response_shape_inconsistent",
+            "effect": "INVALID",
+            "source": "facilitator_response",
+            "pointer": "/invalidReason",
+            "evidence": [
+              {
+                "source": "facilitator_response",
+                "pointer": "/invalidReason"
+              }
+            ]
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "id": "invalid-settlement-success-shape",
+      "class": "schema_invalid",
+      "source": "settlement_response",
+      "input": {
+        "success": true,
+        "errorReason": "unexpected_settle_error",
+        "transaction": "",
+        "network": "eip155:8453"
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "settlement_response",
+            "kind": "x402.settlement_response",
+            "candidateSha256": "6707b540299bf1dedb645b14e8afef8ff18119e82d2551367db3b24b79a05954"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-settlement_response-APO-SCH-011-/errorReason",
+            "ruleId": "APO-SCH-011",
+            "messageKey": "response_shape_inconsistent",
+            "effect": "INVALID",
+            "source": "settlement_response",
+            "pointer": "/errorReason",
+            "evidence": [
+              {
+                "source": "settlement_response",
+                "pointer": "/errorReason"
+              }
+            ]
+          },
+          {
+            "findingId": "schema-settlement_response-APO-SCH-011-/transaction",
+            "ruleId": "APO-SCH-011",
+            "messageKey": "response_shape_inconsistent",
+            "effect": "INVALID",
+            "source": "settlement_response",
+            "pointer": "/transaction",
+            "evidence": [
+              {
+                "source": "settlement_response",
+                "pointer": "/transaction"
+              }
+            ]
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "id": "invalid-settlement-pending-without-hash",
+      "class": "schema_invalid",
+      "source": "settlement_response",
+      "input": {
+        "success": false,
+        "errorReason": "settlement_pending",
+        "transaction": "",
+        "network": "eip155:8453"
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "settlement_response",
+            "kind": "x402.settlement_response",
+            "candidateSha256": "7185fe4c22fdbe9fed985382b6ba8f770aa2cb269d5382be5765738732011716"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-settlement_response-APO-SCH-011-/transaction",
+            "ruleId": "APO-SCH-011",
+            "messageKey": "response_shape_inconsistent",
+            "effect": "INVALID",
+            "source": "settlement_response",
+            "pointer": "/transaction",
+            "evidence": [
+              {
+                "source": "settlement_response",
+                "pointer": "/transaction"
+              }
+            ]
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "id": "invalid-missing-extra-standalone",
+      "class": "schema_invalid",
+      "source": "payment_requirements",
+      "input": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "1",
+        "asset": "0x3333333333333333333333333333333333333333",
+        "payTo": "0x2222222222222222222222222222222222222222",
+        "maxTimeoutSeconds": 60
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_requirements",
+            "kind": "x402.payment_requirements",
+            "candidateSha256": "f02d743d7b2c1872c8137e0bd8521433a8e95f82f760ae8de55b7db8d71025bf"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-payment_requirements-APO-SCH-008-/extra/name",
+            "ruleId": "APO-SCH-008",
+            "messageKey": "required_eip3009_extra_missing",
+            "effect": "INVALID",
+            "source": "payment_requirements",
+            "pointer": "/extra/name",
+            "evidence": [
+              {
+                "source": "payment_requirements",
+                "pointer": "/extra/name"
+              }
+            ]
+          },
+          {
+            "findingId": "schema-payment_requirements-APO-SCH-008-/extra/version",
+            "ruleId": "APO-SCH-008",
+            "messageKey": "required_eip3009_extra_missing",
+            "effect": "INVALID",
+            "source": "payment_requirements",
+            "pointer": "/extra/version",
+            "evidence": [
+              {
+                "source": "payment_requirements",
+                "pointer": "/extra/version"
+              }
+            ]
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "id": "invalid-missing-extra-payment-required",
+      "class": "schema_invalid",
+      "source": "payment_requirements",
+      "input": {
+        "x402Version": 2,
+        "error": "Synthetic payment required",
+        "resource": {
+          "url": "https://example.test/synthetic-resource?fixed=1#fragment",
+          "description": "Synthetic resource",
+          "mimeType": "application/json",
+          "serviceName": "Synthetic Service",
+          "tags": [
+            "synthetic",
+            "test"
+          ],
+          "iconUrl": "https://example.test/icon.png"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "1",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "payTo": "0x2222222222222222222222222222222222222222",
+            "maxTimeoutSeconds": 60
+          }
+        ],
+        "extensions": {}
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_requirements",
+            "kind": "x402.payment_required",
+            "candidateSha256": "390eb65be508864ff49303842918057668fdecc8a41528c72e683312ef8b8b3e"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-payment_requirements-APO-SCH-008-/accepts/0/extra/name",
+            "ruleId": "APO-SCH-008",
+            "messageKey": "required_eip3009_extra_missing",
+            "effect": "INVALID",
+            "source": "payment_requirements",
+            "pointer": "/accepts/0/extra/name",
+            "evidence": [
+              {
+                "source": "payment_requirements",
+                "pointer": "/accepts/0/extra/name"
+              }
+            ]
+          },
+          {
+            "findingId": "schema-payment_requirements-APO-SCH-008-/accepts/0/extra/version",
+            "ruleId": "APO-SCH-008",
+            "messageKey": "required_eip3009_extra_missing",
+            "effect": "INVALID",
+            "source": "payment_requirements",
+            "pointer": "/accepts/0/extra/version",
+            "evidence": [
+              {
+                "source": "payment_requirements",
+                "pointer": "/accepts/0/extra/version"
+              }
+            ]
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "id": "invalid-missing-extra-payment-payload",
+      "class": "schema_invalid",
+      "source": "payment_authorisation",
+      "input": {
+        "x402Version": 2,
+        "resource": {
+          "url": "https://example.test/synthetic-resource?fixed=1#fragment",
+          "description": "Synthetic resource",
+          "mimeType": "application/json",
+          "serviceName": "Synthetic Service",
+          "tags": [
+            "synthetic",
+            "test"
+          ],
+          "iconUrl": "https://example.test/icon.png"
+        },
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1",
+          "asset": "0x3333333333333333333333333333333333333333",
+          "payTo": "0x2222222222222222222222222222222222222222",
+          "maxTimeoutSeconds": 60
+        },
+        "payload": {
+          "signature": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "authorization": {
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "value": "1",
+            "validAfter": "0",
+            "validBefore": "60",
+            "nonce": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        },
+        "extensions": {}
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_authorisation",
+            "kind": "x402.payment_payload",
+            "candidateSha256": "e50f192a5223d82e351a862284d60ec5f38e9281bba243de458e84c2f4151c8f"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-payment_authorisation-APO-SCH-008-/accepted/extra/name",
+            "ruleId": "APO-SCH-008",
+            "messageKey": "required_eip3009_extra_missing",
+            "effect": "INVALID",
+            "source": "payment_authorisation",
+            "pointer": "/accepted/extra/name",
+            "evidence": [
+              {
+                "source": "payment_authorisation",
+                "pointer": "/accepted/extra/name"
+              }
+            ]
+          },
+          {
+            "findingId": "schema-payment_authorisation-APO-SCH-008-/accepted/extra/version",
+            "ruleId": "APO-SCH-008",
+            "messageKey": "required_eip3009_extra_missing",
+            "effect": "INVALID",
+            "source": "payment_authorisation",
+            "pointer": "/accepted/extra/version",
+            "evidence": [
+              {
+                "source": "payment_authorisation",
+                "pointer": "/accepted/extra/version"
+              }
+            ]
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "id": "unsupported-v1-payload",
+      "class": "unsupported_ambiguous",
+      "source": "payment_authorisation",
+      "input": {
+        "x402Version": 1,
+        "scheme": "exact",
+        "network": "base-sepolia",
+        "payload": {}
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_authorisation",
+            "kind": "x402.payment_payload",
+            "candidateSha256": "33db77cf3c53ec9dd57a83c1fb4ad2abb1d4ba40e2d30c13baad2e4b9755827d"
+          }
+        ],
+        "findings": [],
+        "limitations": []
+      }
+    },
+    {
+      "id": "unsupported-permit2-payload",
+      "class": "unsupported_ambiguous",
+      "source": "payment_authorisation",
+      "input": {
+        "x402Version": 2,
+        "resource": {
+          "url": "https://example.test/synthetic-resource?fixed=1#fragment",
+          "description": "Synthetic resource",
+          "mimeType": "application/json",
+          "serviceName": "Synthetic Service",
+          "tags": [
+            "synthetic",
+            "test"
+          ],
+          "iconUrl": "https://example.test/icon.png"
+        },
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1",
+          "asset": "0x3333333333333333333333333333333333333333",
+          "payTo": "0x2222222222222222222222222222222222222222",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Synthetic Token",
+            "version": "2",
+            "assetTransferMethod": "permit2"
+          }
+        },
+        "payload": {
+          "signature": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "permit2Authorization": {}
+        },
+        "extensions": {}
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_authorisation",
+            "kind": "x402.payment_payload",
+            "candidateSha256": "4bcaa746c55de9bcd6be2b989a4f632b4bd76cb6da7eddf6baf4abff855d0f67"
+          }
+        ],
+        "findings": [],
+        "limitations": []
+      }
+    },
+    {
+      "id": "partially-supported-accepts",
+      "class": "unsupported_ambiguous",
+      "source": "payment_requirements",
+      "input": {
+        "x402Version": 2,
+        "error": "Synthetic payment required",
+        "resource": {
+          "url": "https://example.test/synthetic-resource?fixed=1#fragment",
+          "description": "Synthetic resource",
+          "mimeType": "application/json",
+          "serviceName": "Synthetic Service",
+          "tags": [
+            "synthetic",
+            "test"
+          ],
+          "iconUrl": "https://example.test/icon.png"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "1",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "payTo": "0x2222222222222222222222222222222222222222",
+            "maxTimeoutSeconds": 60,
+            "extra": {
+              "name": "Synthetic Token",
+              "version": "2"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "amount": "1",
+            "asset": "not-an-evm-asset",
+            "payTo": "not-an-evm-recipient",
+            "maxTimeoutSeconds": 60,
+            "extra": {
+              "assetTransferMethod": "permit2"
+            }
+          }
+        ],
+        "extensions": {}
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_requirements",
+            "kind": "x402.payment_required",
+            "candidateSha256": "7e5b55f14ced3a22f5720a55233b092cafacd63feacc36c6a12e7208d49ceb9d"
+          }
+        ],
+        "findings": [],
+        "limitations": []
+      }
+    },
+    {
+      "id": "unsupported-source-kind-conflict",
+      "class": "unsupported_ambiguous",
+      "source": "resource_request",
+      "input": {
+        "x402Version": 2,
+        "error": "Synthetic payment required",
+        "resource": {
+          "url": "https://example.test/synthetic-resource?fixed=1#fragment",
+          "description": "Synthetic resource",
+          "mimeType": "application/json",
+          "serviceName": "Synthetic Service",
+          "tags": [
+            "synthetic",
+            "test"
+          ],
+          "iconUrl": "https://example.test/icon.png"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "1",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "payTo": "0x2222222222222222222222222222222222222222",
+            "maxTimeoutSeconds": 60,
+            "extra": {
+              "name": "Synthetic Token",
+              "version": "2"
+            }
+          }
+        ],
+        "extensions": {}
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "resource_request",
+            "kind": "x402.payment_required",
+            "candidateSha256": "2efadd536ae6c6a0e0a9d9947cb6e94e74eab386a80e9365c929dd0d2d982788"
+          }
+        ],
+        "findings": [],
+        "limitations": []
+      }
+    },
+    {
+      "id": "informational-standalone-accepts",
+      "class": "schema_invalid",
+      "source": "payment_requirements",
+      "input": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "1",
+        "asset": "0x3333333333333333333333333333333333333333",
+        "payTo": "0x2222222222222222222222222222222222222222",
+        "maxTimeoutSeconds": 60,
+        "extra": {
+          "name": "Synthetic Token",
+          "version": "2"
+        },
+        "accepts": []
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_requirements",
+            "kind": "x402.payment_requirements",
+            "candidateSha256": "c550d78c416e9c91007f3e60730e9cf2eafef76e3703ecf82ea38134979fe697"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-payment_requirements-APO-SCH-010-/accepts",
+            "ruleId": "APO-SCH-010",
+            "messageKey": "unknown_property_uninterpreted",
+            "effect": "NONE",
+            "source": "payment_requirements",
+            "pointer": "/accepts",
+            "evidence": [
+              {
+                "source": "payment_requirements",
+                "pointer": "/accepts"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "unknown_property_uninterpreted"
+        ]
+      }
+    },
+    {
+      "id": "informational-standalone-x402-version",
+      "class": "schema_invalid",
+      "source": "payment_requirements",
+      "input": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "1",
+        "asset": "0x3333333333333333333333333333333333333333",
+        "payTo": "0x2222222222222222222222222222222222222222",
+        "maxTimeoutSeconds": 60,
+        "extra": {
+          "name": "Synthetic Token",
+          "version": "2"
+        },
+        "x402Version": 2
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_requirements",
+            "kind": "x402.payment_requirements",
+            "candidateSha256": "7caa8d2ef1f9c18868068b6d8e0121551676f06d9d163b6284a70b9123f1b6cf"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-payment_requirements-APO-SCH-010-/x402Version",
+            "ruleId": "APO-SCH-010",
+            "messageKey": "unknown_property_uninterpreted",
+            "effect": "NONE",
+            "source": "payment_requirements",
+            "pointer": "/x402Version",
+            "evidence": [
+              {
+                "source": "payment_requirements",
+                "pointer": "/x402Version"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "unknown_property_uninterpreted"
+        ]
+      }
+    },
+    {
+      "id": "unsupported-signature-length",
+      "class": "unsupported_ambiguous",
+      "source": "payment_authorisation",
+      "input": {
+        "x402Version": 2,
+        "resource": {
+          "url": "https://example.test/synthetic-resource?fixed=1#fragment",
+          "description": "Synthetic resource",
+          "mimeType": "application/json",
+          "serviceName": "Synthetic Service",
+          "tags": [
+            "synthetic",
+            "test"
+          ],
+          "iconUrl": "https://example.test/icon.png"
+        },
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1",
+          "asset": "0x3333333333333333333333333333333333333333",
+          "payTo": "0x2222222222222222222222222222222222222222",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Synthetic Token",
+            "version": "2"
+          }
+        },
+        "payload": {
+          "signature": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "authorization": {
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "value": "1",
+            "validAfter": "0",
+            "validBefore": "60",
+            "nonce": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        },
+        "extensions": {}
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_authorisation",
+            "kind": "x402.payment_payload",
+            "candidateSha256": "645615965900094b1ddd76e45ba3ad89dff68d8156fea041a0f90d29a7a557ed"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-payment_authorisation-APO-SCH-012-/payload/signature",
+            "ruleId": "APO-SCH-012",
+            "messageKey": "signature_form_unsupported",
+            "effect": "CANNOT_DETERMINE",
+            "source": "payment_authorisation",
+            "pointer": "/payload/signature",
+            "evidence": [
+              {
+                "source": "payment_authorisation",
+                "pointer": "/payload/signature"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "signature_form_unsupported"
+        ]
+      }
+    },
+    {
+      "id": "unsupported-signature-erc6492-suffix",
+      "class": "unsupported_ambiguous",
+      "source": "payment_authorisation",
+      "input": {
+        "x402Version": 2,
+        "resource": {
+          "url": "https://example.test/synthetic-resource?fixed=1#fragment",
+          "description": "Synthetic resource",
+          "mimeType": "application/json",
+          "serviceName": "Synthetic Service",
+          "tags": [
+            "synthetic",
+            "test"
+          ],
+          "iconUrl": "https://example.test/icon.png"
+        },
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1",
+          "asset": "0x3333333333333333333333333333333333333333",
+          "payTo": "0x2222222222222222222222222222222222222222",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Synthetic Token",
+            "version": "2"
+          }
+        },
+        "payload": {
+          "signature": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa6492649264926492649264926492649264926492649264926492649264926492",
+          "authorization": {
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "value": "1",
+            "validAfter": "0",
+            "validBefore": "60",
+            "nonce": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        },
+        "extensions": {}
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_authorisation",
+            "kind": "x402.payment_payload",
+            "candidateSha256": "bceb09e4a7dcd5e3fff44d0a18aa96089bf4d455df050e127255575ff4ad0add"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-payment_authorisation-APO-SCH-012-/payload/signature",
+            "ruleId": "APO-SCH-012",
+            "messageKey": "signature_form_unsupported",
+            "effect": "CANNOT_DETERMINE",
+            "source": "payment_authorisation",
+            "pointer": "/payload/signature",
+            "evidence": [
+              {
+                "source": "payment_authorisation",
+                "pointer": "/payload/signature"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "signature_form_unsupported"
+        ]
+      }
+    },
+    {
+      "id": "invalid-signature-hex",
+      "class": "schema_invalid",
+      "source": "payment_authorisation",
+      "input": {
+        "x402Version": 2,
+        "resource": {
+          "url": "https://example.test/synthetic-resource?fixed=1#fragment",
+          "description": "Synthetic resource",
+          "mimeType": "application/json",
+          "serviceName": "Synthetic Service",
+          "tags": [
+            "synthetic",
+            "test"
+          ],
+          "iconUrl": "https://example.test/icon.png"
+        },
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1",
+          "asset": "0x3333333333333333333333333333333333333333",
+          "payTo": "0x2222222222222222222222222222222222222222",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "Synthetic Token",
+            "version": "2"
+          }
+        },
+        "payload": {
+          "signature": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "authorization": {
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "value": "1",
+            "validAfter": "0",
+            "validBefore": "60",
+            "nonce": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        },
+        "extensions": {}
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_authorisation",
+            "kind": "x402.payment_payload",
+            "candidateSha256": "920b24df850d5a9b27760939a33d3c59e84cdf8f3935df6728aa0f99ec891142"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-payment_authorisation-APO-SCH-004-/payload/signature",
+            "ruleId": "APO-SCH-004",
+            "messageKey": "evm_encoding_invalid",
+            "effect": "INVALID",
+            "source": "payment_authorisation",
+            "pointer": "/payload/signature",
+            "evidence": [
+              {
+                "source": "payment_authorisation",
+                "pointer": "/payload/signature"
+              }
+            ]
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "id": "informational-known-extension",
+      "class": "schema_invalid",
+      "source": "payment_requirements",
+      "input": {
+        "x402Version": 2,
+        "error": "Synthetic payment required",
+        "resource": {
+          "url": "https://example.test/synthetic-resource?fixed=1#fragment",
+          "description": "Synthetic resource",
+          "mimeType": "application/json",
+          "serviceName": "Synthetic Service",
+          "tags": [
+            "synthetic",
+            "test"
+          ],
+          "iconUrl": "https://example.test/icon.png"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "1",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "payTo": "0x2222222222222222222222222222222222222222",
+            "maxTimeoutSeconds": 60,
+            "extra": {
+              "name": "Synthetic Token",
+              "version": "2"
+            }
+          }
+        ],
+        "extensions": {
+          "bazaar": {
+            "info": {},
+            "schema": {}
+          }
+        }
+      },
+      "expected": {
+        "documents": [
+          {
+            "source": "payment_requirements",
+            "kind": "x402.payment_required",
+            "candidateSha256": "729a24ab4dc4e2f1aab49b842c7c633ffee0917ba03280bc4f74af109544d4c9"
+          }
+        ],
+        "findings": [
+          {
+            "findingId": "schema-payment_requirements-APO-SCH-013-/extensions/bazaar",
+            "ruleId": "APO-SCH-013",
+            "messageKey": "known_extension_not_checked",
+            "effect": "NONE",
+            "source": "payment_requirements",
+            "pointer": "/extensions/bazaar",
+            "evidence": [
+              {
+                "source": "payment_requirements",
+                "pointer": "/extensions/bazaar"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "known_extension_not_checked"
+        ]
+      }
+    }
+  ]
+}

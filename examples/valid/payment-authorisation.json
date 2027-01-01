@@ -1,0 +1,32 @@
+{
+  "x402Version": 2,
+  "payload": {
+    "authorization": {
+      "from": "0x6bF8876B6b4BE50c20d0da799BCd1f12c9493Abf",
+      "to": "0x2222222222222222222222222222222222222222",
+      "value": "10000",
+      "validAfter": "0",
+      "validBefore": "1800000060",
+      "nonce": "0x84ef02ab1f6cf51640d8d3dbfd00b42c00e5fe0ae05544fd825dbff81bccd4a8"
+    },
+    "signature": "0xb7f89abaa77ea7f4ca62631e96bdd8a82c845e31e16c880ed9056977b1aa9bc22ddf4c3abfe675a195a332c04b52addd68fec8881a74de9fde3b4172c8c418c11c"
+  },
+  "extensions": {},
+  "resource": {
+    "url": "https://api.example.test/client-interop",
+    "description": "Synthetic resource",
+    "mimeType": "application/json"
+  },
+  "accepted": {
+    "scheme": "exact",
+    "network": "eip155:84532",
+    "amount": "10000",
+    "asset": "0x3333333333333333333333333333333333333333",
+    "payTo": "0x2222222222222222222222222222222222222222",
+    "maxTimeoutSeconds": 60,
+    "extra": {
+      "name": "Synthetic Token",
+      "version": "2"
+    }
+  }
+}

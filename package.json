@@ -1,0 +1,40 @@
+{
+  "name": "agent-payment-inspector",
+  "private": true,
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "description": "Agent Payment Inspector: an offline checker for x402 payments",
+  "packageManager": "npm@11.19.0",
+  "apoCanonicalPackaging": {
+    "node": "24.21.0",
+    "npm": "11.19.0"
+  },
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/validator",
+    "apps/cli"
+  ],
+  "engines": {
+    "node": ">=24 <27"
+  },
+  "scripts": {
+    "build": "tsc -b packages/core/tsconfig.json packages/validator/tsconfig.json apps/cli/tsconfig.json",
+    "build:browser": "npm run build && tsc -b apps/browser/tsconfig.json && node apps/browser/build.mjs",
+    "test": "node --test packages/core/test/*.test.mjs packages/validator/test/*.test.mjs apps/cli/test/*.test.mjs",
+    "test:browser": "npm run build:browser && node --test --test-concurrency=1 apps/browser/test/*.spec.mjs",
+    "test:browser:install": "npm --prefix apps/browser exec -- playwright install chromium firefox webkit",
+    "test:vectors": "node --test packages/core/test/conformance.test.mjs",
+    "test:resource": "node --test packages/core/test/resource.test.mjs",
+    "test:cli": "node --test apps/cli/test/*.test.mjs",
+    "test:offline": "node --test packages/core/test/offline.test.mjs apps/cli/test/offline.test.mjs",
+    "test:stage2": "node --test packages/validator/test/*.test.mjs apps/cli/test/*.test.mjs",
+    "test:conformance": "node --test packages/validator/test/conformance.test.mjs",
+    "test:benchmark": "node --test --test-name-pattern=\"full 2 MiB\" packages/validator/test/resource.test.mjs",
+    "test:static": "node --test --test-name-pattern=\"static\" apps/browser/test/offline.spec.mjs",
+    "sbom:cyclonedx": "npm sbom --sbom-format cyclonedx"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "vectorRevision": "1.2.0",
+  "schemaVersion": "apo-x402-v2-local-schema:1.1.0",
+  "ruleVersion": "apo-stage2-rules:1.2.0",
+  "cases": [
+    {
+      "id": "cli-valid-shared-json",
+      "class": "adapter_cli",
+      "vector": "valid-complete-evidence",
+      "evaluationTime": "1970-01-01T00:00:59Z",
+      "expected": { "conclusion": "VALID", "exitCode": 0, "jsonMatchesSharedBytes": true }
+    },
+    {
+      "id": "cli-invalid-shared-json",
+      "class": "adapter_cli",
+      "vector": "accepted-not-offered",
+      "evaluationTime": "1970-01-01T00:00:59Z",
+      "expected": { "conclusion": "INVALID", "exitCode": 2, "jsonMatchesSharedBytes": true }
+    },
+    {
+      "id": "cli-cannot-determine-missing-time",
+      "class": "adapter_cli",
+      "vector": "valid-complete-evidence",
+      "evaluationTime": null,
+      "expected": { "conclusion": "CANNOT_DETERMINE", "exitCode": 3, "jsonMatchesSharedBytes": true }
+    },
+    {
+      "id": "cli-six-files-and-stdin",
+      "class": "adapter_cli",
+      "vector": "valid-complete-evidence",
+      "evaluationTime": "1970-01-01T00:00:59Z",
+      "expected": { "conclusion": "VALID", "exitCode": 0, "inputCount": 6, "stdinInputs": 1 }
+    },
+    {
+      "id": "cli-static-usage-and-limits",
+      "class": "adapter_cli",
+      "expected": { "usageExitCode": 4, "limitExitCode": 5, "rawArgumentsPrinted": false, "maximumInputBytes": 1048576 }
+    },
+    {
+      "id": "cli-exclusive-confirmed-export",
+      "class": "adapter_cli",
+      "vector": "valid-complete-evidence",
+      "evaluationTime": "1970-01-01T00:00:59Z",
+      "expected": { "mode": "0600", "overwrite": false, "symlinkFollowed": false, "digestMismatchExitCode": 4 }
+    },
+    {
+      "id": "cli-active-content-inert",
+      "class": "adapter_cli",
+      "vector": "active-content-and-indirect-identifiers",
+      "expected": { "rawCanaryCount": 0, "escapedCanaryCount": 0, "ansiPassthrough": false }
+    },
+    {
+      "id": "cli-offline-no-egress",
+      "class": "adapter_cli",
+      "vector": "valid-complete-evidence",
+      "evaluationTime": "1970-01-01T00:00:59Z",
+      "expected": { "networkCalls": 0, "unexpectedWrites": 0, "osDenialRequiredWhereSupported": true }
+    },
+    {
+      "id": "browser-valid-preview-download",
+      "class": "adapter_browser",
+      "baseCaseId": "valid-complete-evidence",
+      "automation": {
+        "browsers": ["chromium", "firefox", "webkit"],
+        "inputControls": 6,
+        "fileControls": 6,
+        "evaluationTime": "1970-01-01T00:00:59Z"
+      },
+      "expected": {
+        "conclusion": "VALID",
+        "previewEqualsSharedExport": true,
+        "downloadEqualsPreviewBytes": true,
+        "secondConfirmationRequired": true,
+        "objectUrlRevoked": true,
+        "unexpectedRequestsAfterLoad": 0,
+        "persistentRawStorage": false,
+        "resetClearsState": true
+      }
+    },
+    {
+      "id": "browser-active-content-offline",
+      "class": "adapter_browser",
+      "baseCaseId": "active-content-and-indirect-identifiers",
+      "automation": {
+        "browsers": ["chromium", "firefox", "webkit"],
+        "canaries": ["html", "script", "url", "formula", "terminal", "sensitive-identifiers"],
+        "offlineBeforeValidation": true
+      },
+      "expected": {
+        "activeContentExecuted": false,
+        "rawCanaryLeakage": false,
+        "unexpectedRequestsAfterLoad": 0,
+        "persistentRawStorage": false,
+        "validationAndDownloadCompleteOffline": true
+      }
+    },
+    {
+      "id": "accessibility-keyboard-reflow",
+      "class": "accessibility",
+      "baseCaseId": "valid-complete-evidence",
+      "automation": {
+        "browsers": ["chromium", "firefox", "webkit"],
+        "keyboardKeys": ["Tab", "Shift+Tab", "Space", "Enter"],
+        "viewportWidths": [320, 1280],
+        "textScales": [100, 200, 400],
+        "reducedMotion": true
+      },
+      "expected": {
+        "seriousOrCriticalAxeFindings": 0,
+        "logicalResultFocus": true,
+        "logicalExportFocus": true,
+        "visibleFocus": true,
+        "minimumTargetCssPixels": 24,
+        "horizontalOverflow": false,
+        "reducedMotionHonoured": true,
+        "singlePoliteLiveRegion": true
+      }
+    },
+    {
+      "id": "accessibility-assistive-technology-boundary",
+      "class": "accessibility",
+      "baseCaseId": "valid-complete-evidence",
+      "automation": {
+        "manualProtocolRequired": true,
+        "assistiveTechnologies": ["NVDA/Firefox", "VoiceOver/Safari", "high-contrast"],
+        "automationIsNotHumanAudit": true
+      },
+      "expected": {
+        "manualKeyboardStepsRecorded": true,
+        "unavailableAssistiveTechnologyRecordedAsLimit": true,
+        "automatedMatrixClaimedAsHumanCertification": false
+      }
+    }
+  ]
+}
