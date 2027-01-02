@@ -1,5 +1,9 @@
 # Changes
 
+## Unreleased
+
+- `LICENSE` holds only the standard Apache 2.0 text, so that tools can recognise it. The licence has not changed. The copyright line is in `NOTICE`.
+
 ## 0.1.1
 
 - The browser app has a privacy notice. It says what the host of the page receives and who runs the copy at `https://inspector.mindcollective.eu`. The footer links to it.
