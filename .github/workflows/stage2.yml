@@ -68,7 +68,7 @@ jobs:
           const { readFileSync } = require("node:fs");
           const sbom = JSON.parse(readFileSync("stage2-sbom.cdx.json", "utf8"));
           if (sbom.bomFormat !== "CycloneDX") throw new Error("unexpected_sbom_format");
-          if (sbom.metadata?.component?.version !== "0.1.0") throw new Error("unexpected_private_root_version");
+          if (sbom.metadata?.component?.version !== "0.1.1") throw new Error("unexpected_private_root_version");
           const expectedComponents = ["cli", "core", "validator", "lossless-json", "@noble/curves", "@noble/hashes", "typescript", "@types/node", "undici-types"];
           const componentNames = new Set((sbom.components ?? []).map((component) => component.name));
           for (const name of expectedComponents) {

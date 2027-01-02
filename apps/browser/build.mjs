@@ -43,6 +43,7 @@ async function copyNobleModule(name) {
 await copyNobleModule("curves/secp256k1.js");
 await copyNobleModule("hashes/sha3.js");
 await cp(path.join(browserRoot, "styles.css"), path.join(output, "styles.css"));
+await cp(path.join(browserRoot, "privacy.html"), path.join(output, "privacy.html"));
 await cp(path.join(repositoryRoot, "LICENSE"), path.join(output, "LICENSE.txt"));
 await cp(path.join(repositoryRoot, "NOTICE"), path.join(output, "NOTICE.txt"));
 

@@ -1,5 +1,11 @@
 # Changes
 
+## 0.1.1
+
+- The browser app has a privacy notice. It says what the host of the page receives and who runs the copy at `https://inspector.mindcollective.eu`. The footer links to it.
+- The licence and notice files now spell the company name as Mind Collective SRL.
+- No change to the rules, the results, the command line tool or the library.
+
 ## 0.1.0
 
 First version intended for public use.

@@ -28,7 +28,7 @@ The page uses landmarks, ordered headings, visible labels and instructions, nati
 
 ## Test commands
 
-- `npm run test:browser` — build and run all five suites sequentially across all three pinned browsers, including delayed-read Reset and replacement races.
+- `npm run test:browser` — build and run all six suites sequentially across all three pinned browsers, including delayed-read Reset and replacement races.
 - `npm test` — prior core, validator and CLI tests.
 - `npm run test:vectors`, `npm run test:resource`, `npm run test:offline` — prior conformance, resource and offline gates.
 

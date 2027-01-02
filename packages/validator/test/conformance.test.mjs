@@ -243,7 +243,7 @@ test("Stage 2 release evidence uses a canonical toolchain and explicit parsed ar
   assert.doesNotMatch(workflow, /npm run sbom:cyclonedx -- >/);
   assert.match(workflow, /JSON\.parse\(readFileSync\("stage2-sbom\.cdx\.json", "utf8"\)\)/);
   assert.match(workflow, /sbom\.bomFormat !== "CycloneDX"/);
-  assert.match(workflow, /metadata\?\.component\?\.version !== "0\.1\.0"/);
+  assert.match(workflow, /metadata\?\.component\?\.version !== "0\.1\.1"/);
   assert.match(workflow, /expectedComponents/);
   assert.match(workflow, /writeFileSync\("\.\.\/\.\.\/browser-provenance\.json"/);
   assert.match(workflow, /test -f browser-provenance\.json/);

@@ -52,7 +52,7 @@ npm run test:browser:install
 npm run test:browser
 npm run test:static
 npm sbom --sbom-format cyclonedx > stage2-sbom.cdx.json
-node -e 'const fs=require("node:fs"); const sbom=JSON.parse(fs.readFileSync("stage2-sbom.cdx.json","utf8")); if(sbom.bomFormat!=="CycloneDX"||sbom.metadata?.component?.version!=="0.1.0") throw new Error("invalid release input")'
+node -e 'const fs=require("node:fs"); const sbom=JSON.parse(fs.readFileSync("stage2-sbom.cdx.json","utf8")); if(sbom.bomFormat!=="CycloneDX"||sbom.metadata?.component?.version!=="0.1.1") throw new Error("invalid release input")'
 ```
 
 `APO_BROWSER=chromium npm run test:browser` (or `firefox` / `webkit`) replays one engine. Browser artifacts record Playwright/axe versions, registry revisions, actual browser version, test log, and asset manifest. The static uncompressed asset budget is 2 MiB.

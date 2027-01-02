@@ -1,6 +1,6 @@
 {
   "name": "@congruency-project/agent-payment-inspector-validator",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "license": "Apache-2.0",
   "description": "Agent Payment Inspector: an offline checker for x402 payments",
@@ -20,7 +20,7 @@
     "!dist/.tsbuildinfo"
   ],
   "dependencies": {
-    "@congruency-project/agent-payment-inspector-core": "0.1.0",
+    "@congruency-project/agent-payment-inspector-core": "0.1.1",
     "@noble/curves": "2.5.2",
     "@noble/hashes": "2.5.1",
     "lossless-json": "4.3.4"

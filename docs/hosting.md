@@ -21,7 +21,9 @@ Cloudflare static assets and some other hosts read `_headers` and do not serve i
 
 Payment documents stay in the browser tab. The host still receives ordinary page requests, including IP address, time and browser type. Do not add analytics, injected scripts or a proxy that rewrites the page. Any of these would change the privacy claim, and the page policy should block injected scripts.
 
-A host can add response headers that the build does not set. Cloudflare can add `Report-To` and `Nel`, which ask the browser to report failed connections to Cloudflare. On your own domain, [turn Network Error Logging off](https://developers.cloudflare.com/network-error-logging/). Check the headers after each upload.
+`apps/browser/privacy.html` is the privacy notice for the copy at `https://inspector.mindcollective.eu`, and it names the company that runs that copy. If you host your own copy, replace it with your own notice before you build.
+
+A host can add response headers that the build does not set. Cloudflare can add `Report-To` and `Nel`, which ask the browser to report failed connections to Cloudflare. On your own domain, [turn Network Error Logging off](https://developers.cloudflare.com/network-error-logging/). Some Cloudflare features set [cookies](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/) or add scripts. Bot Fight Mode can do both. Turn all such features off for this address. Check the files and headers after each upload.
 
 ## Withdraw or restore
 

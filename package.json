@@ -1,7 +1,7 @@
 {
   "name": "agent-payment-inspector",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "Apache-2.0",
   "description": "Agent Payment Inspector: an offline checker for x402 payments",
   "packageManager": "npm@11.19.0",
