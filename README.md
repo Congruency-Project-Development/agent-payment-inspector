@@ -4,6 +4,8 @@ An offline checker for x402 payments.
 
 It is a free tool that checks whether the documents from one x402 payment agree with each other. It has a browser app, a command line tool and a TypeScript library.
 
+Use the browser app at [inspector.mindcollective.eu](https://inspector.mindcollective.eu), or follow the quickstart below to run it yourself.
+
 Give it the payment requirements a server sent, the payment payload a client signed, and a time. It reports whether the evidence is consistent, what is wrong, and what is missing. Nothing is uploaded. It never signs, sends or settles a payment.
 
 ## What a result means
